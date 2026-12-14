@@ -1,0 +1,92 @@
+{
+ "n_sentences": 54,
+ "top1_acc": 0.4356681569796324,
+ "top5_acc": 0.7933432687531048,
+ "hand_error_rate": 0.138125,
+ "within_hand_acc": 0.5119651921682379,
+ "neighbour_error_frac": 0.37024608501118567,
+ "neighbour_error_chance": 0.19384615384615383,
+ "n_keystrokes": 2013,
+ "cer_prior_constant": [
+  0.8730504716652561,
+  0.8689465732582943,
+  0.8773976594298979
+ ],
+ "cer_shuffled_sentence": [
+  0.6900399285593887,
+  0.6256207072304852,
+  0.7463153302811966
+ ],
+ "cer_greedy": [
+  0.5591143467759089,
+  0.5300628883334958,
+  0.5886772005602691
+ ],
+ "lm_corpus_chars": 30005399,
+ "lm_corpus_lines_dropped_leakage": 0,
+ "cer_by_weight": {
+  "0.0": 0.5591143467759089,
+  "0.25": 0.525530721150909,
+  "0.5": 0.5127042004389248,
+  "0.75": 0.5159479901754698,
+  "1.0": 0.5126504689326884,
+  "1.5": 0.5037550479668268,
+  "2.0": 0.496317480131288
+ },
+ "lm_weight_chosen": [
+  2.0,
+  2.0
+ ],
+ "cer_lm_crossfit": [
+  0.496317480131288,
+  0.4613323132327459,
+  0.5295422229971268
+ ],
+ "cer_lm_only_control": [
+  0.8309396187925278,
+  0.8193092204204057,
+  0.842557796060883
+ ],
+ "examples": [
+  {
+   "typed": "persona compara las cosas ",
+   "greedy": "es cefe f  efea lae aeeff ",
+   "lm": "es come de ante las de est"
+  },
+  {
+   "typed": "stigacion recoge los conocimientoa",
+   "greedy": "sraffaeea feelfj  as eafjfjjje  ae",
+   "lm": "ericea en refleja es en jefe entre"
+  },
+  {
+   "typed": "worias reducen los numeros",
+   "greedy": "e fiefffeea eiajaa   bff  ",
+   "lm": "a fifa jeff en las caneja "
+  },
+  {
+   "typed": "les contienen la opcion",
+   "greedy": "l defeftra  a lafjjfjae",
+   "lm": "las de tren a la fifa e"
+  },
+  {
+   "typed": "dido merece las atenciones",
+   "greedy": "aa  ajerave las efrnciaafs",
+   "lm": "fue entrade las francias s"
+  },
+  {
+   "typed": "la fuerza atrae el electron primero",
+   "greedy": "la eafefe affecf l e eerr ae fineel",
+   "lm": "la ejerce africa las extra a fines "
+  },
+  {
+   "typed": "los niaos mayores acaba la escuela",
+   "greedy": "las iffffe muaes  ae  e la effiela",
+   "lm": "las mejor acuerda es la la facial "
+  },
+  {
+   "typed": "las estadisticas robsutas siguen la distribucion",
+   "greedy": "las ebtaaa e eaf rale faeioieieu aa efftraclsaa ",
+   "lm": "las antica e cae e letrasound en la en tradica e"
+  }
+ ]
+}

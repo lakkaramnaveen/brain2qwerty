@@ -10,6 +10,16 @@ LICENSE file in the root directory of this source tree.
 
 Decoding Sentences from Non-Invasive Recordings of the Brain.
 
+> **This fork** adds an independent study and Apple Silicon support (not affiliated with Meta):
+> - **[RESULTS.md](RESULTS.md)**: can typing be decoded from MEG *without* the motor-cortex
+>   sensors? Plain-language results, figures and controls.
+> - **[SETUP_MAC.md](SETUP_MAC.md)**: train on a Mac GPU (MPS), shrink the 188 GB
+>   dataset to ~50 GB with checksum verification, run every experiment.
+> - **[paper/paper.md](paper/paper.md)**: draft write-up; per-keystroke outputs in
+>   [paper/results](paper/results).
+>
+> The original project description follows.
+
 <p align="center">
   <img src="resources/comm_hero_clean.gif" alt="A participant types in an MEG scanner; Brain2Qwerty reconstructs the sentence from brain activity." width="100%">
 </p>

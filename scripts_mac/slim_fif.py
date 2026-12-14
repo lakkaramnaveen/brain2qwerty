@@ -8,6 +8,7 @@ channels sit on offsets ~1e7x their signal; the 0.1 Hz high-pass removes DC
 downstream anyway). All channels kept; stim events re-detected on the ORIGINAL data and
 saved alongside (``*_events.npy``, original sample rate) for exact timing.
 """
+
 import argparse
 from pathlib import Path
 
@@ -21,13 +22,20 @@ def slim(src: Path, dst: Path, sfreq: float = 500.0) -> dict:
     raw = mne.io.read_raw_fif(src, allow_maxshield=True, preload=True)
     stim = mne.pick_types(raw.info, stim=True)
     events = (
-        mne.find_events(raw, stim_channel=[raw.ch_names[i] for i in stim], shortest_event=1)
-        if len(stim) else np.zeros((0, 3), int)
+        mne.find_events(
+            raw, stim_channel=[raw.ch_names[i] for i in stim], shortest_event=1
+        )
+        if len(stim)
+        else np.zeros((0, 3), int)
     )
     orig_sfreq = raw.info["sfreq"]
-    data_picks = mne.pick_types(raw.info, meg=True, eeg=True, eog=True, ecg=True, misc=True)
+    data_picks = mne.pick_types(
+        raw.info, meg=True, eeg=True, eog=True, ecg=True, misc=True
+    )
     raw._data[data_picks] -= np.median(raw._data[data_picks], axis=1, keepdims=True)
-    raw.resample(sfreq, method="polyphase", n_jobs=1)  # local anti-aliased; FFT resampling rings on slow drifts
+    raw.resample(
+        sfreq, method="polyphase", n_jobs=1
+    )  # local anti-aliased; FFT resampling rings on slow drifts
     dst.parent.mkdir(parents=True, exist_ok=True)
     np.save(dst.with_name(dst.stem + "_events.npy"), events)
     tmp = dst.with_name(dst.stem + "_tmp_raw.fif")  # atomic: a crash never leaves a

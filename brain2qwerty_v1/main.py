@@ -118,10 +118,14 @@ class Data(pydantic.BaseModel):
         from .sensor_regions import region_channels
 
         channels = self.neuro._channels
-        idx = sorted(channels[n] for n in region_channels(self.sensor_region) if n in channels)
+        idx = sorted(
+            channels[n] for n in region_channels(self.sensor_region) if n in channels
+        )
         if not idx:
             raise RuntimeError(f"No channels of region {self.sensor_region!r} in data")
-        print(f"[brain2qwerty_v1] sensor region {self.sensor_region!r}: {len(idx)} channels")
+        print(
+            f"[brain2qwerty_v1] sensor region {self.sensor_region!r}: {len(idx)} channels"
+        )
         return lambda fn: _ChannelSubsetCollate(fn, torch.tensor(idx))
 
 

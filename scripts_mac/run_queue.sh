@@ -49,4 +49,6 @@ for s in "${SCENARIOS[@]}"; do
   analyze "$out" &
 done
 wait
+python paper/collect_results.py "$D/results/paper" paper/results/full
+python paper/make_tables.py paper/results/full
 echo "[$(date +%T)] QUEUE DONE"
