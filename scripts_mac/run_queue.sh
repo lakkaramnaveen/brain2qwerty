@@ -37,7 +37,9 @@ analyze() {  # $1 scenario dir (top level)
   nice -n 10 python -m brain2qwerty_v1.scripts.analyze --input "$pred" \
     --train-sentences "$D/lm/train_all.txt" --lm-corpus "$D/lm/eswiki_02.parquet" \
     --workers 8 --out "$1/analysis.json" > "$1/analysis.log" 2>&1
-  find "$1" -name "*.ckpt" -delete  # 3-7 GB each; predictions + metrics are what the paper needs
+  local ckpt; ckpt=$(find "$1" -name "best.ckpt" | head -1)
+  [ -n "$ckpt" ] && python scripts_mac/export_weights.py "$ckpt" "$1/model_fp16.safetensors"
+  find "$1" -name "*.ckpt" -delete  # 3-7 GB each; the ~0.5 GB weights file above is kept
   echo "[$(date +%T)] analyzed $1"
 }
 for s in "${SCENARIOS[@]}"; do

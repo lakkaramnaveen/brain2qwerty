@@ -163,6 +163,7 @@ def main() -> None:
                     try:
                         msg = fut.result()
                         state["done"][subj] = msg
+                        state["failed"].pop(subj, None)
                         print(f"[{time.strftime('%T')}] OK {msg}", flush=True)
                     except Exception as e:  # keep raw files of failed subjects
                         state["failed"][subj] = str(e)[-2000:]
