@@ -21,6 +21,19 @@ LEFT = set("qwertasdfgzxcvb")
 RIGHT = set("yuiophjklnm")
 
 
+_ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
+_OFFSET = [0.0, 0.25, 0.75]  # physical stagger of QWERTY rows
+KEY_POS = {c: (r, j + _OFFSET[r]) for r, row in enumerate(_ROWS) for j, c in enumerate(row)}
+
+
+def neighbours(a: str, b: str) -> bool:
+    """Physically adjacent letter keys (same or adjacent row, < 1.3 keys apart)."""
+    if a not in KEY_POS or b not in KEY_POS or a == b:
+        return False
+    (ra, ca), (rb, cb) = KEY_POS[a], KEY_POS[b]
+    return abs(ra - rb) <= 1 and abs(ca - cb) < 1.3
+
+
 def hand(c: str) -> str | None:
     return "L" if c in LEFT else "R" if c in RIGHT else None
 
@@ -132,6 +145,9 @@ def load_predictions(path: Path):
 def keystroke_metrics(sents):
     top1 = top5 = n = 0
     hand_n = hand_err = within_n = within_ok = 0
+    err_n = err_nb = 0
+    letters = list(KEY_POS)
+    chance_nb = np.mean([np.mean([neighbours(a, b) for b in letters if b != a]) for a in letters])
     for s in sents:
         order = np.argsort(s["logp"], axis=1)[:, ::-1]
         for k, c in enumerate(s["typed"]):
@@ -139,7 +155,11 @@ def keystroke_metrics(sents):
             n += 1
             top1 += order[k, 0] == idx
             top5 += idx in order[k, :5]
-            h_true, h_pred = hand(c), hand(ALPHABET[order[k, 0]])
+            pred_c = ALPHABET[order[k, 0]]
+            if c in KEY_POS and pred_c in KEY_POS and pred_c != c:
+                err_n += 1
+                err_nb += neighbours(c, pred_c)
+            h_true, h_pred = hand(c), hand(pred_c)
             if h_true and h_pred:
                 hand_n += 1
                 hand_err += h_true != h_pred
@@ -151,6 +171,8 @@ def keystroke_metrics(sents):
         "top5_acc": top5 / n,
         "hand_error_rate": hand_err / max(hand_n, 1),
         "within_hand_acc": within_ok / max(within_n, 1),
+        "neighbour_error_frac": err_nb / max(err_n, 1),
+        "neighbour_error_chance": float(chance_nb),
         "n_keystrokes": n,
     }
 

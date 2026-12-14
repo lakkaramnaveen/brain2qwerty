@@ -73,3 +73,8 @@ def test_lm_only_control_uses_all_keys():
     an._LM = an.CharNgram(4).fit(["zzz yyy"] * 30)
     flat = np.zeros((3, len(an.ALPHABET)))
     assert an._decode_job((flat, 1.0, len(an.ALPHABET))) == "zzz"
+
+
+def test_neighbours():
+    assert an.neighbours("f", "g") and an.neighbours("f", "r") and an.neighbours("f", "v")
+    assert not an.neighbours("q", "p") and not an.neighbours("a", "a") and not an.neighbours("a", " ")

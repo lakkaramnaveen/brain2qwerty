@@ -31,14 +31,15 @@ def main():
     res = {d.name: json.loads((d / "analysis.json").read_text())
            for d in a.results.iterdir() if (d / "analysis.json").exists()}
     lines = ["### Table 1 — sensor regions and time windows (test set, 95% bootstrap CI)\n",
-             "| Scenario | CER (brain only) | CER (+ LM) | Top-1 | Top-5 | HER | Within-hand acc |",
-             "|---|---|---|---|---|---|---|"]
+             "| Scenario | CER (brain only) | CER (+ LM) | Top-1 | Top-5 | HER | Within-hand acc | Neighbour-key errors (chance) |",
+             "|---|---|---|---|---|---|---|---|"]
     for k in ORDER:
         if k in res:
             r = res[k]
             lines.append(f"| {LABEL[k]} | {ci(r['cer_greedy'])} | {ci(r['cer_lm_crossfit'])} | "
                          f"{r['top1_acc']:.3f} | {r['top5_acc']:.3f} | {r['hand_error_rate']:.3f} | "
-                         f"{r['within_hand_acc']:.3f} |")
+                         f"{r['within_hand_acc']:.3f} | {r.get('neighbour_error_frac', float('nan')):.2f} "
+                         f"({r.get('neighbour_error_chance', float('nan')):.2f}) |")
     if "all" in res:
         r = res["all"]
         lines += ["", "### Table 2 — chance-level controls (same test sentences)\n",
