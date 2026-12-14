@@ -75,7 +75,7 @@ softmax (26 letters, space, special, number); AdamW + OneCycle.
 For laptop-scale sweeps we use a **fast profile** (encoder width 1024 instead of
 2048, batch 256 instead of 64; 292 M vs 623 M parameters), measured at 375 vs 105
 samples/s on the M4 Pro GPU (MPS). All scenarios use the same profile and a fixed
-budget of 25 epochs, so comparisons are matched; absolute CERs are therefore not
+budget of 15 epochs, so comparisons are matched; absolute CERs are therefore not
 the paper's.
 
 ### 3.3 Scenarios
@@ -135,7 +135,7 @@ DISCUSSION_BODY
 ## 6. Limitations
 - Sensor-space regions are coarse; source localisation (individual MRIs are not
   public) would be needed to attribute signal to cortex.
-- Fast profile and a fixed 25-epoch budget: absolute CERs are higher than the
+- Fast profile and a fixed 15-epoch budget: absolute CERs are higher than the
   paper's; conclusions concern *relative* differences between matched scenarios.
 - Healthy typists: decoding in people who cannot move remains untested; removing
   motor sensors is a proxy, not a substitute.

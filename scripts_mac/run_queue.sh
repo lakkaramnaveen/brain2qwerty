@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 source .venv/bin/activate
 D="$HOME/brain2qwerty_data"
 export BRAIN2QWERTY_STUDIES="$D/studies" BRAIN2QWERTY_CACHE="$D/cache" PYTORCH_ENABLE_MPS_FALLBACK=1
-export BRAIN2QWERTY_PROFILE=fast BRAIN2QWERTY_EPOCHS="${EPOCHS:-25}"
+export BRAIN2QWERTY_PROFILE=fast BRAIN2QWERTY_EPOCHS="${EPOCHS:-15}"
 N_SUBJECTS=24
 
 until [ "$(python -c "import json;print(len(json.load(open('$D/pipeline_state.json'))['done']))")" -ge $N_SUBJECTS ]; do
