@@ -113,7 +113,8 @@ def apply_local_overrides(cfg: dict) -> dict:
     subjects = os.environ.get("BRAIN2QWERTY_SUBJECTS")
     if subjects:
         subs = [s.strip() for s in subjects.split(",") if s.strip()]
-        query = f"subject in {subs!r}"
+        name = cfg["data"]["study"]["name"]
+        query = f"subject in {[f'{name}/{s}' for s in subs]!r}"
         old = cfg["data"]["study"].get("query")
         cfg["data"]["study"]["query"] = f"({old}) and {query}" if old else query
         cfg["output_dir"] = str(Path(cfg["output_dir"]) / f"n{len(subs)}subj")
