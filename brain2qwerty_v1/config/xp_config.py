@@ -81,6 +81,52 @@ def experiment_config() -> dict:
     }
 
 
+def apply_local_overrides(cfg: dict) -> dict:
+    """Machine/experiment overrides read from env vars (no-ops when unset).
+
+    - Apple Silicon: fewer loader workers, no pinned memory (unsupported on MPS).
+    - ``BRAIN2QWERTY_SENSORS``: sensor-region preset (see ``sensor_regions.py``),
+      e.g. ``no_motor`` or ``language``; default keeps all MEG sensors.
+    - ``BRAIN2QWERTY_SUBJECTS``: comma-separated subjects to train on, e.g.
+      ``S1,S2,S3`` (changes the test set too).
+    - ``BRAIN2QWERTY_TRAIN_FRACTION``: keep this fraction of training sentences,
+      test set fixed (the clean data-scaling curve).
+    - ``BRAIN2QWERTY_EPOCHS`` / ``BRAIN2QWERTY_WORKERS``: quick overrides.
+    """
+    import sys
+
+    import torch
+
+    data = cfg["data"]
+    if sys.platform == "darwin" and not torch.cuda.is_available():
+        data["num_workers"] = int(os.environ.get("BRAIN2QWERTY_WORKERS", 6))
+        data["pin_memory"] = False
+    elif "BRAIN2QWERTY_WORKERS" in os.environ:
+        data["num_workers"] = int(os.environ["BRAIN2QWERTY_WORKERS"])
+    if data["num_workers"] == 0:
+        data["persistent_workers"] = False
+    region = os.environ.get("BRAIN2QWERTY_SENSORS", "all")
+    if region != "all":
+        from ..sensor_regions import region_channels
+
+        data["neuro"]["picks"] = tuple(region_channels(region))
+        cfg["output_dir"] = str(Path(cfg["output_dir"]) / f"sensors_{region}")
+    subjects = os.environ.get("BRAIN2QWERTY_SUBJECTS")
+    if subjects:
+        subs = [s.strip() for s in subjects.split(",") if s.strip()]
+        query = f"subject in {subs!r}"
+        old = cfg["data"]["study"].get("query")
+        cfg["data"]["study"]["query"] = f"({old}) and {query}" if old else query
+        cfg["output_dir"] = str(Path(cfg["output_dir"]) / f"n{len(subs)}subj")
+    frac = float(os.environ.get("BRAIN2QWERTY_TRAIN_FRACTION", 1.0))
+    if frac < 1.0:
+        data["transforms"].append({"name": "TrainSubsample", "fraction": frac})
+        cfg["output_dir"] = str(Path(cfg["output_dir"]) / f"train_frac{frac:g}")
+    if "BRAIN2QWERTY_EPOCHS" in os.environ:
+        cfg["n_epochs"] = int(os.environ["BRAIN2QWERTY_EPOCHS"])
+    return cfg
+
+
 def debug_config() -> dict:
     """Smoke-test config: one timeline, 2 epochs, single GPU, no checkpoints."""
     cfg = experiment_config()

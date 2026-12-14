@@ -204,3 +204,25 @@ class Brain2QwertyV1Splitter(EventsTransform):
 
         events["split"] = events["sentence"].map(sentence_to_split)
         return events
+
+
+class TrainSubsample(EventsTransform):
+    """Keep only a fraction of training sentences (val/test untouched).
+
+    Used for data-scaling curves: the held-out test set stays fixed while the
+    amount of training data varies. Dropped sentences get ``split = "unused"``.
+    """
+
+    fraction: float = 1.0
+    seed: int = 0
+
+    def _run(self, events: pd.DataFrame) -> pd.DataFrame:
+        if self.fraction >= 1.0:
+            return events
+        train = events.loc[events["split"] == "train", "sentence"].dropna().unique()
+        rng = np.random.default_rng(self.seed)
+        n_keep = max(1, int(round(self.fraction * len(train))))
+        keep = set(rng.choice(train, size=n_keep, replace=False))
+        drop = (events["split"] == "train") & ~events["sentence"].isin(keep)
+        events.loc[drop, "split"] = "unused"
+        return events

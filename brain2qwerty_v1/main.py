@@ -139,6 +139,8 @@ class Experiment(pydantic.BaseModel):
     def _accelerator(self) -> tuple[str, int]:
         if torch.cuda.is_available():
             return "gpu", max(1, min(self.devices, torch.cuda.device_count()))
+        if torch.backends.mps.is_available():  # Apple Silicon GPU (single device)
+            return "mps", 1
         return "cpu", 1
 
     def _build_modules(
@@ -242,7 +244,7 @@ def main(argv: list[str] | None = None) -> None:
     import studies  # noqa: F401  (registers the SpanishBCBL study)
 
     from .cli import add_wandb_args, wandb_config
-    from .config.xp_config import debug_config, experiment_config
+    from .config.xp_config import apply_local_overrides, debug_config, experiment_config
 
     parser = argparse.ArgumentParser(prog="brain2qwerty_v1")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -258,13 +260,14 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     if args.command == "cache":
-        cfg = debug_config() if args.debug else experiment_config()
+        cfg = apply_local_overrides(debug_config() if args.debug else experiment_config())
         print("[brain2qwerty_v1] pre-warming the feature cache...")
         Experiment(**cfg).data.build()
         print("[brain2qwerty_v1] cache warmed.")
         return
 
     cfg = debug_config() if args.command == "debug" else experiment_config()
+    cfg = apply_local_overrides(cfg)
     if args.command == "eval":
         cfg["eval_only"] = True
         cfg["ckpt_path"] = args.ckpt
