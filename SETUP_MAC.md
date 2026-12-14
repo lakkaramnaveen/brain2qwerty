@@ -39,8 +39,28 @@ scripts_mac/run_experiments.sh baseline        # full V1 training
 `scripts_mac/run_experiments.sh scaling` produces the data-scaling curve.
 
 Sensor regions are applied at batch time on the all-sensor feature cache, so one
-cache serves every region. Once features are cached (~43 MB per recording vs ~4 GB raw),
-the raw `.fif` files can be replaced by zero-byte placeholders (`scripts_mac/park_raw.sh`).
+cache serves every region.
+
+## Storage: stream, cache, archive, truncate
+`scripts_mac/stream_pipeline.py` runs alongside the download. For each fully
+downloaded subject it (1) builds the 50 Hz training cache from the originals,
+(2) writes a **500 Hz archive** (`~/brain2qwerty_data/archive500`, `slim_fif.py`),
+(3) truncates the raw `.fif` to zero-byte placeholders (filenames are how the study
+discovers recordings), (4) re-runs the cache step to prove training works with raw gone.
+Resumable via `~/brain2qwerty_data/pipeline_state.json`. Footprint: ~188 GB raw ->
+~46 GB archive + ~6 GB cache.
+
+Why 500 Hz and not lower: the raw data is 2048 Hz, and the head-position (cHPI) coils
+emit at 182-198 Hz with ~60 dB more power than brain signal. A 200 Hz archive aliases
+them into 2-18 Hz (we measured 7.5% feature error). At 500 Hz they stay below Nyquist
+and the standard pipeline removes them. Lossless compression only gets ~2-3x on
+neural signals. Per-channel DC is removed before float32 storage (some channels sit
+on offsets 1e7x their signal).
+
+Validation on S1/S2 (0.1-20 Hz, 50 Hz features): per-channel corr median 0.99993,
+min 0.9966; keystroke events re-derived from the archive identical (1299/1299,
+onsets within 1.8 ms). To re-preprocess (e.g. 100 Hz for V2-style models), point
+`BRAIN2QWERTY_STUDIES=~/brain2qwerty_data/archive500` at a fresh `BRAIN2QWERTY_CACHE`.
 
 Measured on M4 Pro: paper config 609 ms/step @ batch 64 (105 samples/s, 17 GB);
 fast profile 683 ms/step @ batch 256 (375 samples/s). bf16 autocast gave only ~8%.
