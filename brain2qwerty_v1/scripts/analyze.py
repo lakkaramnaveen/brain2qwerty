@@ -188,7 +188,10 @@ def main(argv=None):
     )
 
     if a.lm_corpus or a.train_sentences:
-        corpus, total = [], 0
+        import re
+
+        guard = re.compile("|".join(re.escape(t) for t in sorted(test_texts) if len(t) > 15) or "$^")
+        corpus, total, dropped = [], 0, 0
         if a.train_sentences:
             corpus += [normalize(l) for l in a.train_sentences.read_text().splitlines() if l.strip()]
         for f in a.lm_corpus:
@@ -203,7 +206,8 @@ def main(argv=None):
                     if len(line) < 20:
                         continue
                     # leakage guard: drop any corpus line containing a test sentence
-                    if any(tt in line for tt in test_texts if len(tt) > 15):
+                    if guard.search(line):
+                        dropped += 1
                         continue
                     corpus.append(line)
                     total += len(line)
@@ -211,6 +215,7 @@ def main(argv=None):
                     break
         _LM = CharNgram(a.order).fit(corpus)
         res["lm_corpus_chars"] = sum(map(len, corpus))
+        res["lm_corpus_lines_dropped_leakage"] = dropped
         weights = [float(w) for w in a.weights.split(",")]
 
         # 2-fold cross-fitting: choose the LM weight on one half, score the other
