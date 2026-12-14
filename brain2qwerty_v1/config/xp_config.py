@@ -91,6 +91,8 @@ def apply_local_overrides(cfg: dict) -> dict:
       ``S1,S2,S3`` (changes the test set too).
     - ``BRAIN2QWERTY_TRAIN_FRACTION``: keep this fraction of training sentences,
       test set fixed (the clean data-scaling curve).
+    - ``BRAIN2QWERTY_WINDOW=start,duration``: keystroke-locked window (default
+      -0.2,0.5). ``-0.5,0.5`` ends at the key press (no post-press feedback).
     - ``BRAIN2QWERTY_PROFILE=fast``: encoder width 1024, batch 256 (sweeps).
     - ``BRAIN2QWERTY_EPOCHS`` / ``BRAIN2QWERTY_WORKERS``: quick overrides.
     """
@@ -128,6 +130,11 @@ def apply_local_overrides(cfg: dict) -> dict:
         cfg["brain_model_config"] = dict(cfg["brain_model_config"], hidden=1024)
         data["batch_size"] = 256
         cfg["output_dir"] = str(Path(cfg["output_dir"]) / "fast")
+    window = os.environ.get("BRAIN2QWERTY_WINDOW")  # "start,duration" in s
+    if window:
+        start, duration = (float(x) for x in window.split(","))
+        data["start"], data["duration"] = start, duration
+        cfg["output_dir"] = str(Path(cfg["output_dir"]) / f"win{start:+g}_{duration:g}")
     if "BRAIN2QWERTY_EPOCHS" in os.environ:
         cfg["n_epochs"] = int(os.environ["BRAIN2QWERTY_EPOCHS"])
     return cfg

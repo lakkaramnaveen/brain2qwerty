@@ -29,8 +29,10 @@ def slim(src: Path, dst: Path, sfreq: float = 500.0) -> dict:
     raw._data[data_picks] -= np.median(raw._data[data_picks], axis=1, keepdims=True)
     raw.resample(sfreq, method="polyphase", n_jobs=1)  # local anti-aliased; FFT resampling rings on slow drifts
     dst.parent.mkdir(parents=True, exist_ok=True)
-    raw.save(dst, fmt="single", overwrite=True, split_size="2GB")
     np.save(dst.with_name(dst.stem + "_events.npy"), events)
+    tmp = dst.with_name(dst.stem + "_tmp_raw.fif")  # atomic: a crash never leaves a
+    raw.save(tmp, fmt="single", overwrite=True, split_size="2GB")  # partial dst
+    tmp.rename(dst)
     return {"orig_sfreq": orig_sfreq, "n_events": len(events), "dur_s": raw.times[-1]}
 
 
