@@ -14,6 +14,7 @@ N_SUBJECTS=24
 until [ "$(python -c "import json;print(len(json.load(open('$D/pipeline_state.json'))['done']))")" -ge $N_SUBJECTS ]; do
   sleep 120
 done
+while pgrep -f "brain2qwerty_v1.main train" >/dev/null; do sleep 60; done  # one GPU job at a time
 echo "[$(date +%T)] all subjects cached; verifying full cache"
 python -m brain2qwerty_v1.main cache || { echo "full cache verification FAILED"; exit 1; }
 python -m brain2qwerty_v1.scripts.export_sentences --out "$D/lm/train_all.txt"
