@@ -211,6 +211,8 @@ class TrainSubsample(EventsTransform):
 
     Used for data-scaling curves: the held-out test set stays fixed while the
     amount of training data varies. Dropped sentences get ``split = "unused"``.
+    Subsets are nested: every fraction is a prefix of one seeded permutation, so
+    the 10% set is contained in the 25% set, and so on.
     """
 
     fraction: float = 1.0
@@ -219,10 +221,12 @@ class TrainSubsample(EventsTransform):
     def _run(self, events: pd.DataFrame) -> pd.DataFrame:
         if self.fraction >= 1.0:
             return events
-        train = events.loc[events["split"] == "train", "sentence"].dropna().unique()
-        rng = np.random.default_rng(self.seed)
+        train = np.sort(
+            events.loc[events["split"] == "train", "sentence"].dropna().unique()
+        )
+        order = np.random.default_rng(self.seed).permutation(len(train))
         n_keep = max(1, int(round(self.fraction * len(train))))
-        keep = set(rng.choice(train, size=n_keep, replace=False))
+        keep = set(train[order[:n_keep]])
         drop = (events["split"] == "train") & ~events["sentence"].isin(keep)
         events.loc[drop, "split"] = "unused"
         return events

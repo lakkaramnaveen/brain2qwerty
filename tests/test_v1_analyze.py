@@ -100,3 +100,31 @@ def test_main_end_to_end(tmp_path):
     assert res["n_sentences"] == 12
     assert res["cer_lm_crossfit"][0] <= res["cer_greedy"][0] + 1e-9
     assert res["cer_prior_constant"][0] > res["cer_greedy"][0]
+
+
+def test_train_subsample_is_nested():
+    import pandas as pd
+
+    from brain2qwerty_v1.transforms import TrainSubsample
+
+    sents = [f"frase {i}" for i in range(102)]
+    n = len(sents) + 2
+    events = pd.DataFrame(
+        {
+            "type": ["Sentence"] * n,
+            "start": np.arange(n, dtype=float),
+            "duration": 1.0,
+            "timeline": "t",
+            "sentence": sents + ["test a", "test b"],
+            "split": ["train"] * 102 + ["test"] * 2,
+        }
+    )
+
+    def kept(f):
+        out = TrainSubsample(fraction=f)._run(events.copy())
+        assert (out["split"] == "test").sum() == 2  # test set untouched
+        return set(out.loc[out["split"] == "train", "sentence"])
+
+    k10, k25, k50 = kept(0.1), kept(0.25), kept(0.5)
+    assert len(k10) == 10 and len(k25) == 26 and len(k50) == 51
+    assert k10 <= k25 <= k50
