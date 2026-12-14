@@ -105,6 +105,11 @@ def apply_local_overrides(cfg: dict) -> dict:
         data["num_workers"] = int(os.environ.get("BRAIN2QWERTY_WORKERS", 6))
         data["pin_memory"] = False
         cfg["save_last"] = False  # best.ckpt only: each checkpoint is 3-7 GB
+        # The MPS allocator may otherwise cache up to 1.7x the GPU working-set
+        # limit (68 GB on a 48 GB Mac) and swap. Read on first MPS allocation;
+        # the low watermark (default 1.4) must not exceed the high one.
+        os.environ.setdefault("PYTORCH_MPS_HIGH_WATERMARK_RATIO", "1.0")
+        os.environ.setdefault("PYTORCH_MPS_LOW_WATERMARK_RATIO", "0.8")
     elif "BRAIN2QWERTY_WORKERS" in os.environ:
         data["num_workers"] = int(os.environ["BRAIN2QWERTY_WORKERS"])
     if data["num_workers"] == 0:
