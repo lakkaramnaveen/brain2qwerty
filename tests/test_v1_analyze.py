@@ -67,3 +67,9 @@ def test_main_end_to_end(tmp_path):
     assert res["n_sentences"] == 12
     assert res["cer_lm_crossfit"][0] <= res["cer_greedy"][0] + 1e-9
     assert res["cer_prior_constant"][0] > res["cer_greedy"][0]
+
+
+def test_lm_only_control_uses_all_keys():
+    an._LM = an.CharNgram(4).fit(["zzz yyy"] * 30)
+    flat = np.zeros((3, len(an.ALPHABET)))
+    assert an._decode_job((flat, 1.0, len(an.ALPHABET))) == "zzz"

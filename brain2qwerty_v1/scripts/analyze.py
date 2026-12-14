@@ -103,8 +103,8 @@ def _init_worker(lm):
 
 
 def _decode_job(args):
-    logprobs, weight = args
-    return beam_decode(logprobs, weight)
+    logprobs, weight, *rest = args
+    return beam_decode(logprobs, weight, topk=rest[0] if rest else 6)
 
 
 def cer(pred: str, true: str) -> float:
@@ -229,7 +229,8 @@ def main(argv=None):
                 for w in weights
             }
             # LM-only control: flat brain evidence, LM picks the string
-            flat = [(np.zeros_like(s["logp"]), 1.0) for s in sents]
+            # all 29 keys must be candidates, else top-k of a flat row is arbitrary
+            flat = [(np.zeros_like(s["logp"]), 1.0, len(ALPHABET)) for s in sents]
             lm_only = pool.map(_decode_job, flat, chunksize=8)
         per_w = {w: np.array([cer(d, s["typed"]) for d, s in zip(decoded[w], sents)]) for w in weights}
         res["cer_by_weight"] = {str(w): float(v.mean()) for w, v in per_w.items()}
