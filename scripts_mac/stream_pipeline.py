@@ -31,6 +31,29 @@ def subject_of(rel: str) -> str:  # "MEG/FIF/08_11374/..." -> "S8"
     return "S" + str(int(rel.split("/")[2].split("_")[0]))
 
 
+def clear_stale_claims(cache: Path) -> int:
+    """Drop exca in-flight claims held by dead or zombie processes.
+
+    A killed run can leave a claim behind (its PID may even linger as a zombie),
+    and later runs then wait on it forever at 0% CPU.
+    """
+    import sqlite3
+
+    def alive(pid: int) -> bool:
+        out = subprocess.run(["ps", "-o", "state=", "-p", str(pid)], capture_output=True, text=True)
+        return bool(out.stdout.strip()) and not out.stdout.strip().startswith("Z")
+
+    n = 0
+    for db in cache.rglob("inflight.db"):
+        con = sqlite3.connect(db)
+        for (pid,) in con.execute("select distinct pid from inflight").fetchall():
+            if not alive(pid):
+                n += con.execute("delete from inflight where pid = ?", (pid,)).rowcount
+        con.commit()
+        con.close()
+    return n
+
+
 def run_cache(env: dict, subject: str) -> None:
     env = dict(env, BRAIN2QWERTY_SUBJECTS=subject)
     out = subprocess.run(
@@ -91,6 +114,7 @@ def main() -> None:
             for r in by_subject[subj]
         )
 
+    print(f"cleared {clear_stale_claims(Path(env['BRAIN2QWERTY_CACHE']))} stale cache claims", flush=True)
     pending = sorted(set(by_subject) - set(state["done"]), key=lambda s: int(s[1:]))
     running: dict = {}
     with ProcessPoolExecutor(a.workers) as pool:
