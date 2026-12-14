@@ -1,0 +1,90 @@
+{
+ "n_sentences": 54,
+ "top1_acc": 0.4714356681569796,
+ "top5_acc": 0.8261301539990065,
+ "hand_error_rate": 0.11063306699446834,
+ "within_hand_acc": 0.530062197650311,
+ "n_keystrokes": 2013,
+ "cer_prior_constant": [
+  0.8730504716652561,
+  0.8689465732582943,
+  0.8773976594298979
+ ],
+ "cer_shuffled_sentence": [
+  0.6900399285593887,
+  0.6256207072304852,
+  0.7463153302811966
+ ],
+ "cer_greedy": [
+  0.5188202741012495,
+  0.48771926138421445,
+  0.5523031134794039
+ ],
+ "lm_corpus_chars": 30005399,
+ "lm_corpus_lines_dropped_leakage": 0,
+ "cer_by_weight": {
+  "0.0": 0.5188202741012495,
+  "0.25": 0.4910844195990308,
+  "0.5": 0.4780202435874159,
+  "0.75": 0.4793183537957813,
+  "1.0": 0.46817689730212514,
+  "1.5": 0.47619455997370347,
+  "2.0": 0.476315864535364
+ },
+ "lm_weight_chosen": [
+  1.0,
+  1.0
+ ],
+ "cer_lm_crossfit": [
+  0.46817689730212514,
+  0.4262207216722923,
+  0.5073024636667391
+ ],
+ "cer_lm_only_control": [
+  0.8309396187925278,
+  0.8193092204204057,
+  0.842557796060883
+ ],
+ "examples": [
+  {
+   "typed": "persona compara las cosas ",
+   "greedy": "je  ios faua ee las eaaaa ",
+   "lm": "la fios falcara las basado"
+  },
+  {
+   "typed": "stigacion recoge los conocimientoa",
+   "greedy": "aticeecin reelaaa as caonfifee aaa",
+   "lm": "ericea ii reelana de calificas en "
+  },
+  {
+   "typed": "worias reducen los numeros",
+   "greedy": "enfiea  eeu fi jaea ibae  ",
+   "lm": "el iei feel en jae minar a"
+  },
+  {
+   "typed": "les contienen la opcion",
+   "greedy": "mad eie aa ae laffocoa ",
+   "lm": "madecia mance la focome"
+  },
+  {
+   "typed": "dido merece las atenciones",
+   "greedy": "aas citr ce las errncioa s",
+   "lm": "eas ante de las cariciones"
+  },
+  {
+   "typed": "la fuerza atrae el electron primero",
+   "greedy": "la forefffafe coel f fetamaa finfen",
+   "lm": "la correcifes coen el era la conden"
+  },
+  {
+   "typed": "los niaos mayores acaba la escuela",
+   "greedy": "las iffffe mbura   a nefla cafiaus",
+   "lm": "las oferta fueran leone la facial "
+  },
+  {
+   "typed": "las estadisticas robsutas siguen la distribucion",
+   "greedy": "las futiai e ceffrila e slonfidn la fiftrmcucian",
+   "lm": "las ferial e cae ella de londian la fuera dicion"
+  }
+ ]
+}
