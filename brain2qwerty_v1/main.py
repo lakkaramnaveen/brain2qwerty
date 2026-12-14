@@ -154,6 +154,7 @@ class Experiment(pydantic.BaseModel):
     patience: int = 80
     grad_max_norm: float | None = None
     save_checkpoints: bool = True
+    save_last: bool = True
     devices: int = 8
     output_dir: str = "."
     log_every_n_steps: int = 5
@@ -199,7 +200,7 @@ class Experiment(pydantic.BaseModel):
                     filename="best",
                     monitor="val_CER",
                     mode="min",
-                    save_last=True,
+                    save_last=self.save_last,
                     save_top_k=1,
                 )
             )

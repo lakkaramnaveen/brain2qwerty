@@ -102,6 +102,7 @@ def apply_local_overrides(cfg: dict) -> dict:
     if sys.platform == "darwin" and not torch.cuda.is_available():
         data["num_workers"] = int(os.environ.get("BRAIN2QWERTY_WORKERS", 6))
         data["pin_memory"] = False
+        cfg["save_last"] = False  # best.ckpt only: each checkpoint is 3-7 GB
     elif "BRAIN2QWERTY_WORKERS" in os.environ:
         data["num_workers"] = int(os.environ["BRAIN2QWERTY_WORKERS"])
     if data["num_workers"] == 0:
