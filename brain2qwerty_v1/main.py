@@ -313,3 +313,12 @@ def main(argv: list[str] | None = None) -> None:
 
 if __name__ == "__main__":
     main()
+    # On macOS, persistent DataLoader workers can keep the interpreter alive after
+    # training/testing finished (observed: idle for hours). Results are on disk by
+    # now, so exit explicitly.
+    import os
+    import sys
+
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)
