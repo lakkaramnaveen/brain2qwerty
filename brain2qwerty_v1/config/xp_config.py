@@ -91,6 +91,7 @@ def apply_local_overrides(cfg: dict) -> dict:
       ``S1,S2,S3`` (changes the test set too).
     - ``BRAIN2QWERTY_TRAIN_FRACTION``: keep this fraction of training sentences,
       test set fixed (the clean data-scaling curve).
+    - ``BRAIN2QWERTY_PROFILE=fast``: encoder width 1024, batch 256 (sweeps).
     - ``BRAIN2QWERTY_EPOCHS`` / ``BRAIN2QWERTY_WORKERS``: quick overrides.
     """
     import sys
@@ -107,9 +108,7 @@ def apply_local_overrides(cfg: dict) -> dict:
         data["persistent_workers"] = False
     region = os.environ.get("BRAIN2QWERTY_SENSORS", "all")
     if region != "all":
-        from ..sensor_regions import region_channels
-
-        data["neuro"]["picks"] = tuple(region_channels(region))
+        data["sensor_region"] = region
         cfg["output_dir"] = str(Path(cfg["output_dir"]) / f"sensors_{region}")
     subjects = os.environ.get("BRAIN2QWERTY_SUBJECTS")
     if subjects:
@@ -122,6 +121,11 @@ def apply_local_overrides(cfg: dict) -> dict:
     if frac < 1.0:
         data["transforms"].append({"name": "TrainSubsample", "fraction": frac})
         cfg["output_dir"] = str(Path(cfg["output_dir"]) / f"train_frac{frac:g}")
+    if os.environ.get("BRAIN2QWERTY_PROFILE") == "fast":
+        # ~3.5x higher throughput on an M4 Pro (MPS); for relative comparisons.
+        cfg["brain_model_config"] = dict(cfg["brain_model_config"], hidden=1024)
+        data["batch_size"] = 256
+        cfg["output_dir"] = str(Path(cfg["output_dir"]) / "fast")
     if "BRAIN2QWERTY_EPOCHS" in os.environ:
         cfg["n_epochs"] = int(os.environ["BRAIN2QWERTY_EPOCHS"])
     return cfg

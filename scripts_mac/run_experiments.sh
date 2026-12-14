@@ -12,6 +12,8 @@ export BRAIN2QWERTY_STUDIES="${BRAIN2QWERTY_STUDIES:-$HOME/brain2qwerty_data/stu
 export BRAIN2QWERTY_CACHE="${BRAIN2QWERTY_CACHE:-$HOME/brain2qwerty_data/cache}"
 export PYTORCH_ENABLE_MPS_FALLBACK=1
 [ -n "${EPOCHS:-}" ] && export BRAIN2QWERTY_EPOCHS="$EPOCHS"
+# Sweeps default to the fast profile (same for every condition => fair comparison).
+case "${1:-baseline}" in regions|scaling|scaling_subjects) export BRAIN2QWERTY_PROFILE="${PROFILE:-fast}";; esac
 
 run() { echo ">>> sensors=${BRAIN2QWERTY_SENSORS:-all} subjects=${BRAIN2QWERTY_SUBJECTS:-all}"; python -m brain2qwerty_v1.main train; }
 

@@ -48,6 +48,9 @@ class Data(pydantic.BaseModel):
     feature: ns.extractors.BaseExtractor
 
     num_classes: int = 29
+    # Sensor-region preset (see sensor_regions.py) applied at batch time on the
+    # all-sensor cache, so every region shares one feature cache.
+    sensor_region: str | None = None
     start: float = -0.2
     duration: float = 0.5
     batch_size: int = 128
@@ -73,6 +76,7 @@ class Data(pydantic.BaseModel):
         channel_positions = ChannelPositions2D(neuro=self.neuro)
         channel_positions.prepare(events)
 
+        collate_wrap = self._region_collate_wrapper()
         extractors = {
             "neuro": self.neuro,
             "feature": self.feature,
@@ -99,7 +103,7 @@ class Data(pydantic.BaseModel):
             )
             loaders[split] = DataLoader(
                 dataset,
-                collate_fn=dataset.collate_fn,
+                collate_fn=collate_wrap(dataset.collate_fn),
                 batch_size=batch_size,
                 sampler=SentenceGroupedDistributedSampler(dataset.segments),
                 num_workers=self.num_workers,
@@ -107,6 +111,31 @@ class Data(pydantic.BaseModel):
                 persistent_workers=self.persistent_workers,
             )
         return loaders
+
+    def _region_collate_wrapper(self):
+        if self.sensor_region is None:
+            return lambda fn: fn
+        from .sensor_regions import region_channels
+
+        channels = self.neuro._channels
+        idx = sorted(channels[n] for n in region_channels(self.sensor_region) if n in channels)
+        if not idx:
+            raise RuntimeError(f"No channels of region {self.sensor_region!r} in data")
+        print(f"[brain2qwerty_v1] sensor region {self.sensor_region!r}: {len(idx)} channels")
+        return lambda fn: _ChannelSubsetCollate(fn, torch.tensor(idx))
+
+
+class _ChannelSubsetCollate:
+    """Collate then keep only a subset of channels (neuro + positions)."""
+
+    def __init__(self, collate_fn, idx: torch.Tensor) -> None:
+        self.collate_fn, self.idx = collate_fn, idx
+
+    def __call__(self, items):
+        batch = self.collate_fn(items)
+        for key in ("neuro", "channel_positions"):
+            batch.data[key] = batch.data[key].index_select(1, self.idx)
+        return batch
 
 
 class Experiment(pydantic.BaseModel):
@@ -186,6 +215,7 @@ class Experiment(pydantic.BaseModel):
             gradient_clip_val=self.grad_max_norm,
             log_every_n_steps=self.log_every_n_steps,
             use_distributed_sampler=False,
+            enable_checkpointing=self.save_checkpoints,
             callbacks=callbacks,
             logger=loggers,
             default_root_dir=self.output_dir,

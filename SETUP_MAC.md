@@ -32,10 +32,18 @@ scripts_mac/run_experiments.sh baseline        # full V1 training
 | `BRAIN2QWERTY_SENSORS` | `all` (default), `no_motor` (228 sensors, drops vertex+parietal), `language` (78, left temporal+frontal), `motor` (78) |
 | `BRAIN2QWERTY_TRAIN_FRACTION` | keep this fraction of training sentences, test set fixed (data-scaling curve) |
 | `BRAIN2QWERTY_SUBJECTS` | e.g. `S1,S2,S3` |
+| `BRAIN2QWERTY_PROFILE` | `fast`: encoder width 1024, batch 256, ~3.5x throughput (default for sweeps) |
 | `BRAIN2QWERTY_EPOCHS`, `BRAIN2QWERTY_WORKERS` | quick overrides |
 
 `scripts_mac/run_experiments.sh regions` compares sensor regions;
 `scripts_mac/run_experiments.sh scaling` produces the data-scaling curve.
+
+Sensor regions are applied at batch time on the all-sensor feature cache, so one
+cache serves every region. Once features are cached (~43 MB per recording vs ~4 GB raw),
+the raw `.fif` files can be replaced by zero-byte placeholders (`scripts_mac/park_raw.sh`).
+
+Measured on M4 Pro: paper config 609 ms/step @ batch 64 (105 samples/s, 17 GB);
+fast profile 683 ms/step @ batch 256 (375 samples/s). bf16 autocast gave only ~8%.
 
 Caveat: sensor regions are sensor-level approximations (MNE VectorView selections).
 MEG fields spread, so `no_motor` *reduces* rather than eliminates motor-cortex signal.
