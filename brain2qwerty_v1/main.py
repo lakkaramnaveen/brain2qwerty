@@ -142,6 +142,21 @@ class _ChannelSubsetCollate:
         return batch
 
 
+class _ReleaseMPSCache(pl.Callback):
+    """Return cached MPS blocks to the system around evaluation passes.
+
+    Large evaluation batches (2048 keystrokes) on top of the training cache can
+    exceed the MPS memory cap; emptying the cache does not change any result.
+    """
+
+    @staticmethod
+    def _release(*_) -> None:
+        torch.mps.empty_cache()
+
+    on_validation_epoch_start = on_validation_epoch_end = _release
+    on_test_epoch_start = on_test_epoch_end = _release
+
+
 class Experiment(pydantic.BaseModel):
     """Train and evaluate the Brain2Qwerty V1 keystroke decoder."""
 
@@ -198,6 +213,7 @@ class Experiment(pydantic.BaseModel):
             devices = 1
         callbacks = [
             LogSentencePredictions(save_dir=self.output_dir),
+            *([_ReleaseMPSCache()] if torch.backends.mps.is_available() else []),
             EarlyStopping(monitor="val_CER", mode="min", patience=self.patience),
         ]
         if self.save_checkpoints:
