@@ -98,7 +98,7 @@ def write_progress(state: str, on_ac: bool, pct: int) -> bool:
     lines = [
         "# Run status (auto-written by scripts_mac/guardian.py)",
         "",
-        f"Updated {datetime.now():%Y-%m-%d %H:%M}. Queue: **{state}**. Power: {'AC' if on_ac else 'battery'} {pct}%.",
+        f"Queue: **{state}**.",
         "",
         "| run | epochs | best val CER | last val CER | test CER (greedy) | test CER (+LM) |",
         "|---|---|---|---|---|---|",
@@ -109,7 +109,12 @@ def write_progress(state: str, on_ac: bool, pct: int) -> bool:
         g = r.get("analysis", {}).get("cer_greedy", [r.get("test_CER", "-")])[0]
         fmt = lambda x: f"{x:.3f}" if isinstance(x, float) else str(x)  # noqa: E731
         lines.append(f"| {r['run']} | {r['epochs_done']} | {fmt(r.get('best_val_CER', '-'))} | {fmt(last)} | {fmt(g)} | {fmt(lm)} |")
-    (PROGRESS / "STATUS.md").write_text("\n".join(lines) + "\n")
+    status = PROGRESS / "STATUS.md"
+    body = "\n".join(lines) + "\n"
+    old = status.read_text().split("\n_Updated", 1)[0] if status.exists() else ""
+    if old != body:  # timestamp alone does not count as a change
+        status.write_text(body + f"\n_Updated {datetime.now():%Y-%m-%d %H:%M}_\n")
+        changed = True
     return changed
 
 
@@ -169,7 +174,9 @@ def main() -> None:
         queue = [0]
 
     state = "done" if done else ("running" if (queue or train) else "stopped")
-    if write_progress(state, on_ac, pct) and push:
+    write_progress(state, on_ac, pct)
+    dirty = sh("git", "status", "--porcelain", "--", str(PROGRESS.relative_to(REPO))).stdout.strip()
+    if dirty and push:  # compare with git, not the last write: nothing is left uncommitted
         runs = json.loads((PROGRESS / "tuning_progress.json").read_text())
         summary = ", ".join(f"{r['run']} ep{r['epochs_done']} val {r.get('best_val_CER', '-')}" for r in runs)
         commit_and_push(summary)
