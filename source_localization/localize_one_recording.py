@@ -189,19 +189,58 @@ def main():
     np.savez_compressed(args.out_dir / "region_masks.npz", **masks)
 
     # Apply the inverse in bounded chunks and save a compact source-space result.
+    # The dSPM estimate is diagnostic only; sensor reconstruction uses an
+    # unnormalized MNE estimate below because dSPM amplitudes are not physical
+    # source currents and must not be forward-projected as if they were.
     stcs = []
+    sensor_motor = np.empty((len(info["ch_names"]), raw_meg.n_times), dtype=np.float32)
+    fixed_fwd = mne.convert_forward_solution(
+        fwd, surf_ori=True, force_fixed=True, use_cps=True, verbose="ERROR"
+    )
+    gain = fixed_fwd["sol"]["data"].astype(np.float32, copy=False)
+    all_mask = masks["motor_plus_premotor_plus_somatosensory"]
     step = max(1, int(args.chunk_sec * raw_meg.info["sfreq"]))
     for start in range(0, raw_meg.n_times, step):
         stop = min(raw_meg.n_times, start + step)
         data = raw_meg.get_data(start=start, stop=stop)
+        chunk_raw = mne.io.RawArray(data, info, verbose="ERROR")
         stcs.append(mne.minimum_norm.apply_inverse_raw(
-            mne.io.RawArray(data, info, verbose="ERROR"), inv,
+            chunk_raw, inv,
             lambda2=1.0 / 9.0, method="dSPM", pick_ori="normal", verbose="ERROR"
         ).data.astype(np.float32))
+        physical_stc = mne.minimum_norm.apply_inverse_raw(
+            chunk_raw, inv, lambda2=1.0 / 9.0, method="MNE",
+            pick_ori="normal", verbose="ERROR"
+        )
+        motor = physical_stc.data.astype(np.float32, copy=False)
+        motor[~all_mask] = 0.0
+        sensor_motor[:, start:stop] = gain @ motor
     source = np.concatenate(stcs, axis=1)
     np.savez_compressed(args.out_dir / "source_dspm.npz", data=source, sfreq=raw_meg.info["sfreq"])
 
-    all_mask = masks["motor_plus_premotor_plus_somatosensory"]
+    # Preserve sensor-space format: 306 MEG channels, same channel metadata and
+    # time base as the filtered/resampled input. Only the modeled motor-family
+    # contribution is subtracted; sensor noise and unmodeled activity remain.
+    cleaned = raw_meg.get_data().astype(np.float32, copy=False) - sensor_motor
+    cleaned_raw = mne.io.RawArray(cleaned, info, verbose="ERROR")
+    cleaned_raw.save(args.out_dir / "meg_motor_excluded-raw.fif", overwrite=True, verbose="ERROR")
+    motor_raw = mne.io.RawArray(sensor_motor, info, verbose="ERROR")
+    motor_raw.save(args.out_dir / "meg_localized_motor_component-raw.fif", overwrite=True, verbose="ERROR")
+
+    # Also preserve the original non-MEG channels (especially stimulus
+    # channels, which Brain2Qwerty uses to recover event timings) in a second
+    # drop-in FIF. Auxiliary channels are resampled but not MEG-filtered.
+    raw_with_aux = raw.copy().load_data()
+    raw_with_aux.resample(args.sfreq, npad="auto", n_jobs=1, verbose="ERROR")
+    full_data = raw_with_aux.get_data().astype(np.float32, copy=True)
+    full_meg_picks = mne.pick_types(raw_with_aux.info, meg=True, exclude=[])
+    full_data[full_meg_picks] = cleaned
+    raw_with_aux._data = full_data
+    raw_with_aux.save(
+        args.out_dir / "meg_motor_excluded_with_events-raw.fif",
+        overwrite=True, verbose="ERROR"
+    )
+
     baseline = np.sqrt(np.mean(source ** 2, axis=1))
     excluded = source.copy()
     excluded[all_mask] = 0
@@ -220,6 +259,17 @@ def main():
         "post_exclusion_global_rms_dspm": float(np.sqrt(np.mean(excluded ** 2))),
         "post_exclusion_fraction_of_global_rms": float(np.sqrt(np.mean(excluded ** 2)) / max(np.sqrt(np.mean(source ** 2)), np.finfo(float).eps)),
         "post_exclusion_per_vertex_rms_mean": float(residual.mean()),
+        "sensor_space_output": "meg_motor_excluded_with_events-raw.fif",
+        "sensor_space_channels": len(info["ch_names"]),
+        "sensor_space_sfreq": float(info["sfreq"]),
+        "sensor_space_output_meg_channels": int(len(full_meg_picks)),
+        "sensor_space_output_aux_channels": int(raw_with_aux.info["nchan"] - len(full_meg_picks)),
+        "sensor_motor_component_rms": float(np.sqrt(np.mean(sensor_motor ** 2))),
+        "sensor_original_rms": float(np.sqrt(np.mean(raw_meg.get_data() ** 2))),
+        "sensor_motor_subtraction_fraction": float(
+            np.sqrt(np.mean(sensor_motor ** 2))
+            / max(np.sqrt(np.mean(raw_meg.get_data() ** 2)), np.finfo(float).eps)
+        ),
     }
     _write_json(args.out_dir / "localization_report.json", report)
     print(json.dumps(report, indent=2))
