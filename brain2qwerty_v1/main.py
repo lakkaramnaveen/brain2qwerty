@@ -183,6 +183,9 @@ class Experiment(pydantic.BaseModel):
 
     eval_only: bool = False
     ckpt_path: str | None = None
+    # Full Lightning checkpoint (weights + optimizer + scheduler + loop state) to
+    # continue an interrupted fit from, e.g. after a power loss.
+    resume_ckpt: str | None = None
     wandb_config: WandbLoggerConfig | None = None
 
     _module: BrainModule | None = None
@@ -282,7 +285,9 @@ class Experiment(pydantic.BaseModel):
         )
         materialize_lazy_params(self._module, loaders["train"])
         self._trainer = self._trainer_setup()
-        self._trainer.fit(self._module, loaders["train"], loaders["val"])
+        self._trainer.fit(
+            self._module, loaders["train"], loaders["val"], ckpt_path=self.resume_ckpt
+        )
         if "test" in loaders:
             self._trainer.test(
                 self._module, dataloaders=loaders["test"], ckpt_path=self.test_ckpt

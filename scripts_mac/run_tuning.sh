@@ -25,8 +25,17 @@ for r in "${RUNS[@]}"; do
   name="${r%%|*}"; out="$OUT/$name"
   [ -f "$out/analysis.json" ] && { echo "skip $name"; continue; }
   mkdir -p "$out"
-  echo "[$(date +%T)] train $name"
-  env ${r#*|} BRAIN2QWERTY_RESULTS="$out" python -m brain2qwerty_v1.main train > "$out/train.log" 2>&1
+  # Resume an interrupted fit (power loss): last.ckpt is written every epoch,
+  # best.ckpt is the fallback if last.ckpt was cut off mid-write.
+  resume=$(python scripts_mac/pick_ckpt.py "$out")  # newest intact checkpoint
+  if [ -n "$resume" ]; then
+    echo "[$(date +%T)] resume $name from $resume"
+    [ -f "$out/train.log" ] && mv "$out/train.log" "$out/train.$(date +%s).log"
+  else
+    echo "[$(date +%T)] train $name"
+  fi
+  env ${r#*|} BRAIN2QWERTY_SAVE_LAST=1 BRAIN2QWERTY_RESUME_CKPT="$resume" BRAIN2QWERTY_RESULTS="$out" \
+    python -m brain2qwerty_v1.main train > "$out/train.log" 2>&1
   pred=$(find "$out" -name test_all_sentences.json | head -1)
   [ -n "$pred" ] || { echo "[$(date +%T)] NO PREDICTIONS for $name"; continue; }
   ckpt=$(find "$out" -name best.ckpt | head -1)

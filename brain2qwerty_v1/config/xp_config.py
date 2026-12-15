@@ -95,6 +95,9 @@ def apply_local_overrides(cfg: dict) -> dict:
       -0.2,0.5). ``-0.5,0.5`` ends at the key press (no post-press feedback).
     - ``BRAIN2QWERTY_PROFILE=fast``: encoder width 1024, batch 256 (sweeps).
     - ``BRAIN2QWERTY_EPOCHS`` / ``BRAIN2QWERTY_WORKERS``: quick overrides.
+    - ``BRAIN2QWERTY_RESUME_CKPT=path``: continue an interrupted fit from a
+      full Lightning checkpoint. ``BRAIN2QWERTY_SAVE_LAST=1`` also keeps
+      last.ckpt each epoch on the Mac, so any crash can be resumed.
     - ``BRAIN2QWERTY_TEST_CKPT=best``: test the best-validation checkpoint
       instead of the last epoch.
     """
@@ -106,7 +109,8 @@ def apply_local_overrides(cfg: dict) -> dict:
     if sys.platform == "darwin" and not torch.cuda.is_available():
         data["num_workers"] = int(os.environ.get("BRAIN2QWERTY_WORKERS", 6))
         data["pin_memory"] = False
-        cfg["save_last"] = False  # best.ckpt only: each checkpoint is 3-7 GB
+        # best.ckpt only by default: each checkpoint is 3-7 GB
+        cfg["save_last"] = os.environ.get("BRAIN2QWERTY_SAVE_LAST") == "1"
         # The MPS allocator may otherwise cache up to 1.7x the GPU working-set
         # limit (68 GB on a 48 GB Mac) and swap. Read on first MPS allocation;
         # the low watermark (default 1.4) must not exceed the high one.
@@ -116,6 +120,8 @@ def apply_local_overrides(cfg: dict) -> dict:
         data["num_workers"] = int(os.environ["BRAIN2QWERTY_WORKERS"])
     if data["num_workers"] == 0:
         data["persistent_workers"] = False
+    if os.environ.get("BRAIN2QWERTY_RESUME_CKPT"):
+        cfg["resume_ckpt"] = os.environ["BRAIN2QWERTY_RESUME_CKPT"]
     region = os.environ.get("BRAIN2QWERTY_SENSORS", "all")
     if region != "all":
         data["sensor_region"] = region
