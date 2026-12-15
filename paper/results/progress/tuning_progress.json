@@ -1,0 +1,355 @@
+[
+ {
+  "run": "long_fast",
+  "epochs_done": 40,
+  "curve": [
+   {
+    "epoch": 0,
+    "step": 600,
+    "val_CER": 0.8712,
+    "val_loss": 2.7525
+   },
+   {
+    "epoch": 1,
+    "step": 1201,
+    "val_CER": 0.8533,
+    "val_loss": 2.7375
+   },
+   {
+    "epoch": 2,
+    "step": 1802,
+    "val_CER": 0.7504,
+    "val_loss": 2.5682
+   },
+   {
+    "epoch": 3,
+    "step": 2403,
+    "val_CER": 0.659,
+    "val_loss": 2.2424
+   },
+   {
+    "epoch": 4,
+    "step": 3004,
+    "val_CER": 0.608,
+    "val_loss": 2.0796
+   },
+   {
+    "epoch": 5,
+    "step": 3605,
+    "val_CER": 0.5626,
+    "val_loss": 1.91
+   },
+   {
+    "epoch": 6,
+    "step": 4206,
+    "val_CER": 0.5454,
+    "val_loss": 1.9317
+   },
+   {
+    "epoch": 7,
+    "step": 4807,
+    "val_CER": 0.527,
+    "val_loss": 1.9422
+   },
+   {
+    "epoch": 8,
+    "step": 5408,
+    "val_CER": 0.5072,
+    "val_loss": 1.9151
+   },
+   {
+    "epoch": 9,
+    "step": 6009,
+    "val_CER": 0.4929,
+    "val_loss": 1.9147
+   },
+   {
+    "epoch": 10,
+    "step": 6610,
+    "val_CER": 0.4763,
+    "val_loss": 1.9393
+   },
+   {
+    "epoch": 11,
+    "step": 7211,
+    "val_CER": 0.4662,
+    "val_loss": 1.9724
+   },
+   {
+    "epoch": 12,
+    "step": 7812,
+    "val_CER": 0.4652,
+    "val_loss": 2.0539
+   },
+   {
+    "epoch": 13,
+    "step": 8413,
+    "val_CER": 0.4531,
+    "val_loss": 2.0556
+   },
+   {
+    "epoch": 14,
+    "step": 9014,
+    "val_CER": 0.4467,
+    "val_loss": 2.1434
+   },
+   {
+    "epoch": 15,
+    "step": 9615,
+    "val_CER": 0.4599,
+    "val_loss": 2.2302
+   },
+   {
+    "epoch": 16,
+    "step": 10216,
+    "val_CER": 0.4504,
+    "val_loss": 2.2187
+   },
+   {
+    "epoch": 17,
+    "step": 10817,
+    "val_CER": 0.4469,
+    "val_loss": 2.264
+   },
+   {
+    "epoch": 18,
+    "step": 11418,
+    "val_CER": 0.4493,
+    "val_loss": 2.3486
+   },
+   {
+    "epoch": 19,
+    "step": 12019,
+    "val_CER": 0.442,
+    "val_loss": 2.367
+   },
+   {
+    "epoch": 20,
+    "step": 12620,
+    "val_CER": 0.4429,
+    "val_loss": 2.4278
+   },
+   {
+    "epoch": 21,
+    "step": 13221,
+    "val_CER": 0.4438,
+    "val_loss": 2.4345
+   },
+   {
+    "epoch": 22,
+    "step": 13822,
+    "val_CER": 0.4441,
+    "val_loss": 2.5392
+   },
+   {
+    "epoch": 23,
+    "step": 14423,
+    "val_CER": 0.4391,
+    "val_loss": 2.4854
+   },
+   {
+    "epoch": 24,
+    "step": 15024,
+    "val_CER": 0.4361,
+    "val_loss": 2.5433
+   },
+   {
+    "epoch": 25,
+    "step": 15625,
+    "val_CER": 0.4312,
+    "val_loss": 2.5091
+   },
+   {
+    "epoch": 26,
+    "step": 16226,
+    "val_CER": 0.428,
+    "val_loss": 2.5811
+   },
+   {
+    "epoch": 27,
+    "step": 16827,
+    "val_CER": 0.4324,
+    "val_loss": 2.591
+   },
+   {
+    "epoch": 28,
+    "step": 17428,
+    "val_CER": 0.4246,
+    "val_loss": 2.6121
+   },
+   {
+    "epoch": 29,
+    "step": 18029,
+    "val_CER": 0.4254,
+    "val_loss": 2.6986
+   },
+   {
+    "epoch": 30,
+    "step": 18630,
+    "val_CER": 0.4269,
+    "val_loss": 2.6793
+   },
+   {
+    "epoch": 31,
+    "step": 19231,
+    "val_CER": 0.4249,
+    "val_loss": 2.6905
+   },
+   {
+    "epoch": 32,
+    "step": 19832,
+    "val_CER": 0.4223,
+    "val_loss": 2.6906
+   },
+   {
+    "epoch": 33,
+    "step": 20433,
+    "val_CER": 0.4213,
+    "val_loss": 2.7142
+   },
+   {
+    "epoch": 34,
+    "step": 21034,
+    "val_CER": 0.4202,
+    "val_loss": 2.7171
+   },
+   {
+    "epoch": 35,
+    "step": 21635,
+    "val_CER": 0.4198,
+    "val_loss": 2.7144
+   },
+   {
+    "epoch": 36,
+    "step": 22236,
+    "val_CER": 0.4194,
+    "val_loss": 2.7133
+   },
+   {
+    "epoch": 37,
+    "step": 22837,
+    "val_CER": 0.4189,
+    "val_loss": 2.722
+   },
+   {
+    "epoch": 38,
+    "step": 23438,
+    "val_CER": 0.4195,
+    "val_loss": 2.7228
+   },
+   {
+    "epoch": 39,
+    "step": 24039,
+    "val_CER": 0.4199,
+    "val_loss": 2.7211
+   }
+  ],
+  "best_val_CER": 0.4189,
+  "test_CER": 0.4061,
+  "analysis": {
+   "n_sentences": 521,
+   "top1_acc": 0.5865625312906779,
+   "top5_acc": 0.8712326023830981,
+   "hand_error_rate": 0.08916125931266522,
+   "within_hand_acc": 0.6323878627968338,
+   "neighbour_error_frac": 0.3799064758395919,
+   "neighbour_error_chance": 0.19384615384615383,
+   "n_keystrokes": 19974,
+   "cer_prior_constant": [
+    0.8711878569238064,
+    0.8696232570239208,
+    0.8728478611290833
+   ],
+   "cer_shuffled_sentence": [
+    0.7154029512328232,
+    0.6995128923724295,
+    0.7310563222704001
+   ],
+   "cer_greedy": [
+    0.4057415123766749,
+    0.39557335869060195,
+    0.4154849020274089
+   ],
+   "lm_corpus_chars": 30005399,
+   "lm_corpus_lines_dropped_leakage": 0,
+   "cer_by_weight": {
+    "0.0": 0.4057415123766749,
+    "0.25": 0.3849434094169075,
+    "0.5": 0.37521588287074215,
+    "0.75": 0.3698234897184827,
+    "1.0": 0.3674417939621197,
+    "1.5": 0.3638949939697255,
+    "2.0": 0.36668410715356187
+   },
+   "lm_weight_chosen": [
+    1.5,
+    1.5
+   ],
+   "cer_lm_crossfit": [
+    0.3638949939697255,
+    0.3520213266510028,
+    0.3757056417256476
+   ],
+   "cer_lm_only_control": [
+    0.8302262639483357,
+    0.8262450338729844,
+    0.834220748160589
+   ]
+  }
+ },
+ {
+  "run": "paper_size",
+  "epochs_done": 8,
+  "curve": [
+   {
+    "epoch": 0,
+    "step": 2403,
+    "val_CER": 0.9025,
+    "val_loss": 2.9613
+   },
+   {
+    "epoch": 1,
+    "step": 4807,
+    "val_CER": 0.6597,
+    "val_loss": 2.3069
+   },
+   {
+    "epoch": 2,
+    "step": 7211,
+    "val_CER": 0.6046,
+    "val_loss": 2.0566
+   },
+   {
+    "epoch": 3,
+    "step": 9615,
+    "val_CER": 0.5634,
+    "val_loss": 1.909
+   },
+   {
+    "epoch": 4,
+    "step": 12019,
+    "val_CER": 0.5349,
+    "val_loss": 1.8012
+   },
+   {
+    "epoch": 5,
+    "step": 14423,
+    "val_CER": 0.5061,
+    "val_loss": 1.7794
+   },
+   {
+    "epoch": 6,
+    "step": 16827,
+    "val_CER": 0.4911,
+    "val_loss": 1.7558
+   },
+   {
+    "epoch": 7,
+    "step": 19231,
+    "val_CER": 0.4789,
+    "val_loss": 1.7544
+   }
+  ],
+  "best_val_CER": 0.4789
+ }
+]
