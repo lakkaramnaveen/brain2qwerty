@@ -129,8 +129,14 @@ def commit_and_push(reason: str) -> None:
     if r.returncode:
         log(f"commit failed: {r.stderr.strip()}")
         return
-    r = sh("git", "push", "-q", "origin", "HEAD", timeout=90)
+    r = sh(*PUSH, timeout=90)
     log("pushed: " + reason if r.returncode == 0 else f"push failed (will retry): {r.stderr.strip()[:200]}")
+
+
+# gh reads its own keychain item without a prompt; git's osxkeychain helper needs
+# an "Always Allow" click under launchd, so pushes use gh's token.
+PUSH = ("git", "-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential",
+        "push", "-q", "origin", "HEAD")
 
 
 def unpushed() -> bool:
@@ -184,7 +190,7 @@ def main() -> None:
         summary = ", ".join(f"{r['run']} ep{r['epochs_done']} val {r.get('best_val_CER', '-')}" for r in runs)
         commit_and_push(summary)
     elif push and unpushed():  # retry a push that failed earlier (offline, etc.)
-        r = sh("git", "push", "-q", "origin", "HEAD", timeout=90)
+        r = sh(*PUSH, timeout=90)
         if r.returncode == 0:
             log("pushed pending commits")
 
