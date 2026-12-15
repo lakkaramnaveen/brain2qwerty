@@ -17,6 +17,9 @@ caffeinate -i -s -w $$ &  # keep the Mac awake while this script runs
 RUNS=(
   "long_fast|BRAIN2QWERTY_PROFILE=fast BRAIN2QWERTY_EPOCHS=40"  # does training longer help?
   "paper_size|BRAIN2QWERTY_EPOCHS=20"                            # Meta's width 2048, batch 64
+  # 25% of the data with as many optimiser steps as the full-data run (4 x 15 epochs):
+  # separates "more data" from "more training" in the data-scaling curve
+  "frac0.25_steps|BRAIN2QWERTY_PROFILE=fast BRAIN2QWERTY_TRAIN_FRACTION=0.25 BRAIN2QWERTY_EPOCHS=60"
 )
 for r in "${RUNS[@]}"; do
   name="${r%%|*}"; out="$OUT/$name"

@@ -1,0 +1,92 @@
+{
+ "n_sentences": 521,
+ "top1_acc": 0.14694102333032943,
+ "top5_acc": 0.50010013016922,
+ "hand_error_rate": 0.4038525406841581,
+ "within_hand_acc": 0.24233983286908078,
+ "neighbour_error_frac": 0.20403726708074535,
+ "neighbour_error_chance": 0.19384615384615383,
+ "n_keystrokes": 19974,
+ "cer_prior_constant": [
+  0.8711878569238064,
+  0.8696232570239208,
+  0.8728478611290833
+ ],
+ "cer_shuffled_sentence": [
+  0.7154029512328232,
+  0.6995128923724295,
+  0.7310563222704001
+ ],
+ "cer_greedy": [
+  0.8306812241240488,
+  0.8252003724871421,
+  0.8361595986224694
+ ],
+ "lm_corpus_chars": 30005399,
+ "lm_corpus_lines_dropped_leakage": 0,
+ "cer_by_weight": {
+  "0.0": 0.8306812241240488,
+  "0.25": 0.7877949528950341,
+  "0.5": 0.7637925879117267,
+  "0.75": 0.7612163952598784,
+  "1.0": 0.7610900522515646,
+  "1.5": 0.7600299677976433,
+  "2.0": 0.7611031694339424
+ },
+ "lm_weight_chosen": [
+  1.5,
+  0.75
+ ],
+ "cer_lm_crossfit": [
+  0.761362429347979,
+  0.7543182495146833,
+  0.7686135738309445
+ ],
+ "cer_lm_only_control": [
+  0.8302262639483357,
+  0.8262450338729844,
+  0.834220748160589
+ ],
+ "examples": [
+  {
+   "typed": "stigacion recoge los conocimientoa",
+   "greedy": "aalddddpdirr parrelaaaaaaiiiiaaaai",
+   "lm": "la divididas para en la villa de l"
+  },
+  {
+   "typed": "worias reducen los numeros",
+   "greedy": "ala aarraaaaaaaalaiiiiiiaa",
+   "lm": "el seguraria de la salidad"
+  },
+  {
+   "typed": "les contienen la opcion",
+   "greedy": "araaaarreaaaalaaadliidl",
+   "lm": "areas para la de la pel"
+  },
+  {
+   "typed": "dido merece las atenciones",
+   "greedy": "aa  eiggaaaalaa paaaaaalla",
+   "lm": "la dirigia para la idealid"
+  },
+  {
+   "typed": "la fuerza atrae el electron primero",
+   "greedy": "aa aaaaaaaaaaaapallaaldaalliiiiaaaa",
+   "lm": "la era cada a la linea a la vida a "
+  },
+  {
+   "typed": "los niaos mayores acaba la escuela",
+   "greedy": "los  rrrstoaataaallaa d eiiiiiiiia",
+   "lm": "los se esta area a la idea individ"
+  },
+  {
+   "typed": "las estadisticas robsutas siguen la distribucion",
+   "greedy": " aaaaneaaaaalaralllaa allliiiiaaaaaaiaiddiii dii",
+   "lm": "la escena del para la villa aliada a dividida po"
+  },
+  {
+   "typed": "la investigacion real recoge los conocimientos",
+   "greedy": "la iiddddiddiirpaiiaaar r aaaiaapaaaaaaiiirana",
+   "lm": "la dividida dividida a la realidad a la divisi"
+  }
+ ]
+}

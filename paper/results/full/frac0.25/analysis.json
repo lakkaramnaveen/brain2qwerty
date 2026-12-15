@@ -1,0 +1,92 @@
+{
+ "n_sentences": 521,
+ "top1_acc": 0.31385801542004604,
+ "top5_acc": 0.7161309702613398,
+ "hand_error_rate": 0.21779044001266223,
+ "within_hand_acc": 0.39692432213678674,
+ "neighbour_error_frac": 0.31539803507483244,
+ "neighbour_error_chance": 0.19384615384615383,
+ "n_keystrokes": 19974,
+ "cer_prior_constant": [
+  0.8711878569238064,
+  0.8696232570239208,
+  0.8728478611290833
+ ],
+ "cer_shuffled_sentence": [
+  0.7154029512328232,
+  0.6995128923724295,
+  0.7310563222704001
+ ],
+ "cer_greedy": [
+  0.6641253098367548,
+  0.656484343404749,
+  0.6722271553676056
+ ],
+ "lm_corpus_chars": 30005399,
+ "lm_corpus_lines_dropped_leakage": 0,
+ "cer_by_weight": {
+  "0.0": 0.6641253098367548,
+  "0.25": 0.6208217337550727,
+  "0.5": 0.617430336411132,
+  "0.75": 0.6171131585688178,
+  "1.0": 0.6158496414426595,
+  "1.5": 0.6267021402336522,
+  "2.0": 0.6300346714063051
+ },
+ "lm_weight_chosen": [
+  1.0,
+  0.5
+ ],
+ "cer_lm_crossfit": [
+  0.6186926928772741,
+  0.6096724920988645,
+  0.6275442563482092
+ ],
+ "cer_lm_only_control": [
+  0.8302262639483357,
+  0.8262450338729844,
+  0.834220748160589
+ ],
+ "examples": [
+  {
+   "typed": "stigacion recoge los conocimientoa",
+   "greedy": "el curlo  rrela allsiioontlo ciaaa",
+   "lm": "el cielo era la clasico la socieda"
+  },
+  {
+   "typed": "worias reducen los numeros",
+   "greedy": "el iaa   crrgla a lluueroa",
+   "lm": "el mala cercana a llamados"
+  },
+  {
+   "typed": "les contienen la opcion",
+   "greedy": "las connnsnaa la luccla",
+   "lm": "las conecta a la lucila"
+  },
+  {
+   "typed": "dido merece las atenciones",
+   "greedy": "els liariuralaale  lc aaoi",
+   "lm": "los piernas las en la asoc"
+  },
+  {
+   "typed": "la fuerza atrae el electron primero",
+   "greedy": "la currcenadrecielaclecrslaa cladaa",
+   "lm": "la curacanada en la nave las clarin"
+  },
+  {
+   "typed": "los niaos mayores acaba la escuela",
+   "greedy": "los uuaosrncperrraeennd la ciuisia",
+   "lm": "los punter cierra de la la ciruela"
+  },
+  {
+   "typed": "las estadisticas robsutas siguen la distribucion",
+   "greedy": "las ememsi dicesne ls easimieie  la li rrlciiion",
+   "lm": "las forman a las ella encomiendo la libre casion"
+  },
+  {
+   "typed": "la investigacion real recoge los conocimientos",
+   "greedy": "las neeraeaaa  is aulaa cicicla dda lalluerros",
+   "lm": "las muerte de sus aulas ciencias de la ciertos"
+  }
+ ]
+}

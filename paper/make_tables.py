@@ -15,6 +15,9 @@ import numpy as np
 
 ORDER = ["all", "no_motor", "language", "motor", "prepress_all", "prepress_no_motor"]
 LABEL = {
+    "frac0.1": "10% of training sentences",
+    "frac0.25": "25% of training sentences",
+    "frac0.5": "50% of training sentences",
     "all": "All 306 sensors",
     "no_motor": "Without sensorimotor sensors (228)",
     "language": "Left language-area sensors only (78)",
@@ -105,11 +108,12 @@ def tables(res: dict, cers: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-def figures(res: dict, figdir: Path) -> None:
+def figures(res: dict, dirs: dict[str, Path], figdir: Path) -> None:
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    import matplotlib.ticker
 
     figdir.mkdir(exist_ok=True)
     keys = [k for k in ORDER if k in res]
@@ -143,10 +147,9 @@ def figures(res: dict, figdir: Path) -> None:
         ax.set_xlim(0, 1)
         ax.set_xlabel("Character error rate (lower is better)")
         ax.legend(fontsize=7, frameon=False, loc="upper center",
-                  bbox_to_anchor=(0.5, -0.28), ncol=2)  # fmt: skip
+                  bbox_to_anchor=(0.5, -0.14), ncol=2)  # fmt: skip
         ax.spines[["top", "right"]].set_visible(False)
-        fig.tight_layout()
-        fig.savefig(figdir / "cer_by_scenario.png", dpi=200)
+        fig.savefig(figdir / "cer_by_scenario.png", dpi=200, bbox_inches="tight")
         plt.close(fig)
     scaling = sorted((f, res[k]) for k, f in FRACTIONS.items() if k in res)
     if len(scaling) > 1:
@@ -161,6 +164,7 @@ def figures(res: dict, figdir: Path) -> None:
                         capsize=3, label=label, color=color)  # fmt: skip
         ax.set_xscale("log")
         ax.set_xticks(f, [f"{x:.0%}" for x in f])
+        ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
         ax.set_xlabel("Training data used (log scale)")
         ax.set_ylabel("Test character error rate")
         ax.legend(frameon=False)
@@ -168,6 +172,28 @@ def figures(res: dict, figdir: Path) -> None:
         fig.tight_layout()
         fig.savefig(figdir / "data_scaling.png", dpi=200)
         plt.close(fig)
+    curves = {k: c for k in ORDER + list(FRACTIONS) if (c := val_curve(dirs.get(k)))}
+    if curves:
+        fig, ax = plt.subplots(figsize=(6.4, 3.6))
+        for k, c in curves.items():
+            ax.plot(range(1, len(c) + 1), c, marker=".", label=LABEL.get(k, k))
+        ax.set_xlabel("Training epoch (one pass over the training data)")
+        ax.set_ylabel("Validation character error rate")
+        ax.legend(fontsize=6, frameon=False, loc="center left", bbox_to_anchor=(1, 0.5))
+        ax.spines[["top", "right"]].set_visible(False)
+        fig.savefig(figdir / "learning_curves.png", dpi=200, bbox_inches="tight")
+        plt.close(fig)
+
+
+def val_curve(d: Path | None) -> list[float]:
+    """Validation CER at the end of each epoch, from Lightning's metrics.csv."""
+    f = d and d / "training_metrics.csv"
+    if not f or not f.exists():
+        return []
+    import csv
+
+    rows = [r for r in csv.DictReader(f.open()) if r.get("val_CER")]
+    return [float(r["val_CER"]) for r in sorted(rows, key=lambda r: int(r["epoch"]))]
 
 
 def main():
@@ -181,7 +207,7 @@ def main():
     cers = {k: per_sentence_cer(d) for k, d in dirs.items()}
     text = tables(res, cers)
     (a.results / "results.md").write_text(text)
-    figures(res, a.results / "figures")
+    figures(res, dirs, a.results / "figures")
     print(text)
 
 

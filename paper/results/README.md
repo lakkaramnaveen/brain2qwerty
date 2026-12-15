@@ -14,6 +14,10 @@ One folder per trained model (scenario), each with:
 | Set | Data | Model |
 |---|---|---|
 | `pilot/` | 2 participants (S1, S2) | fast profile, 40 epochs |
-| `full/` | 19 participants | fast profile, 15 epochs |
+| `full/` | 19 participants, 521 test sentences | fast profile, 15 epochs |
 
-Trained checkpoints (3-7 GB each) are not stored in git.
+Model weights are not stored in git (fp16 safetensors, ~0.6 GB each; exported with
+`scripts_mac/export_weights.py`).
+
+`figures/learning_curves.png` shows validation CER per epoch for every scenario;
+`figures/data_scaling.png` the nested data-scaling curve.
