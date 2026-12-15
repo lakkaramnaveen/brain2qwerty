@@ -95,6 +95,8 @@ def apply_local_overrides(cfg: dict) -> dict:
       -0.2,0.5). ``-0.5,0.5`` ends at the key press (no post-press feedback).
     - ``BRAIN2QWERTY_PROFILE=fast``: encoder width 1024, batch 256 (sweeps).
     - ``BRAIN2QWERTY_EPOCHS`` / ``BRAIN2QWERTY_WORKERS``: quick overrides.
+    - ``BRAIN2QWERTY_TEST_CKPT=best``: test the best-validation checkpoint
+      instead of the last epoch.
     """
     import sys
 
@@ -142,6 +144,8 @@ def apply_local_overrides(cfg: dict) -> dict:
         cfg["output_dir"] = str(Path(cfg["output_dir"]) / f"win{start:+g}_{duration:g}")
     if "BRAIN2QWERTY_EPOCHS" in os.environ:
         cfg["n_epochs"] = int(os.environ["BRAIN2QWERTY_EPOCHS"])
+    if os.environ.get("BRAIN2QWERTY_TEST_CKPT"):  # "best": test the best-val weights
+        cfg["test_ckpt"] = os.environ["BRAIN2QWERTY_TEST_CKPT"]
     return cfg
 
 

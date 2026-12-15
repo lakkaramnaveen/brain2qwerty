@@ -159,6 +159,9 @@ class Experiment(pydantic.BaseModel):
     grad_max_norm: float | None = None
     save_checkpoints: bool = True
     save_last: bool = True
+    # Weights used for the final test: None = last epoch (upstream behaviour),
+    # "best" = the checkpoint with the lowest validation CER.
+    test_ckpt: str | None = None
     devices: int = 8
     output_dir: str = "."
     log_every_n_steps: int = 5
@@ -265,7 +268,9 @@ class Experiment(pydantic.BaseModel):
         self._trainer = self._trainer_setup()
         self._trainer.fit(self._module, loaders["train"], loaders["val"])
         if "test" in loaders:
-            self._trainer.test(self._module, dataloaders=loaders["test"])
+            self._trainer.test(
+                self._module, dataloaders=loaders["test"], ckpt_path=self.test_ckpt
+            )
 
 
 def main(argv: list[str] | None = None) -> None:
