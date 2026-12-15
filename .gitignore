@@ -26,3 +26,6 @@ results/
 .DS_Store
 core.*
 lightning_logs/
+
+SpanishBCBL/
+derivatives/
