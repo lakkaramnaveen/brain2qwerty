@@ -6,28 +6,46 @@ and Meta's latest work (links at the end).*
 
 ## TL;DR
 
-1. **The branch's motor-excluded FIF does not remove motor information.** It subtracts
-   forward-projected motor sources, which is one fixed, well-conditioned 306×306 linear
-   map per recording (whitened condition number ≈ 8–12, full rank). A decoder whose first
-   layer is linear can undo it: after the best linear undo, **100% of the motor signal is
-   back**. The "12.4% of sensor RMS removed" number measures remixing, not removal.
-2. **Our own sensor ablation leaked badly.** Dropping the 78 central sensors leaves
-   **~40–65% of the motor-source signal** on the remaining sensors. So "no_motor costs
-   +0.040 CER" is a *lower bound* on how much the decoder relies on motor cortex.
-3. **What does remove it:** orthogonal projection of the motor lead-field subspace
-   (rank-reducing, so not invertible). Removing the top 20–40 motor directions leaves
-   **≈0–5%** of the motor signal. The price is high, because nearby non-motor
-   sources produce similar fields: 35–75% of the non-motor signal survives. A
-   visual-cortex control projection of the same size leaves most of the motor signal
-   (≈55–90%). That asymmetry is what makes a clean experiment possible.
-4. **Coregistration fix:** fitting fsaverage to the 3 fiducials gives ~8 mm mean
-   head-point error (the branch's 10–14 mm are fiducial residuals). Adding the
-   300+ digitized head-shape points (ICP) plus a uniform template scale gives
-   **~1.6–1.8 mm**. On some heads the unscaled fiducial fit even puts sensors
-   inside the template scalp, so the forward model fails.
+All 78 recordings (19 subjects), template fitted to each head, task-independent
+(ad-hoc) noise model. Median, with the 10th–90th percentile across recordings in brackets:
 
-Full per-recording numbers: `paper/results/localization/audit_summary.md` (all
-recordings; the one-recording pilot numbers above are being replaced as the batch finishes).
+| Way of "removing motor cortex" | Motor signal left | Non-motor signal kept |
+|---|---|---|
+| Branch: subtract forward-projected motor estimate | 31% (29–33) | 84% (81–86) |
+| … after a decoder's best linear undo | **100%** (100–100) | 84% |
+| Our study: drop the 78 central sensors | **53%** (40–69) | 77% (70–86) |
+| Project out top-10 motor lead-field directions | 9% (8–11) | 51% (46–55) |
+| Project out top-20 motor directions | **1%** (1–2) | 34% (27–38) |
+| Control: project out top-20 visual-cortex directions | 57% (49–65) | 22% (18–28) |
+
+1. **The branch's motor-excluded FIF does not remove motor information.** Subtracting
+   forward-projected motor sources is one fixed, well-conditioned 306×306 linear map
+   per recording (whitened condition number ≈ 8). A decoder can undo it, and after
+   the best linear undo **all of the motor signal is back**. The "12.4% of sensor RMS
+   removed" measures remixing, not removal.
+2. **Our sensor ablation leaked badly:** the kept sensors still carry about half of
+   the motor-cortex signal. So "no_motor costs +0.040 CER" is a *lower bound* on how
+   much the decoder relies on motor cortex.
+3. **What does remove it:** projecting out the motor lead-field subspace, which
+   drops dimensions and so cannot be undone. With the top 20 directions, 1% of the motor
+   signal is left. The price is real: nearby non-motor sources produce similar fields,
+   so only ~34% of the non-motor signal survives. A visual-cortex control of the same
+   size removes *more* non-motor signal (22% kept) but leaves 57% of the motor signal.
+   That asymmetry makes the experiment interpretable: if the motor projection hurts
+   decoding more than the control, motor signal is what mattered.
+4. **Coregistration:** fitting fsaverage to 3 fiducials gives 7.1 mm mean head-point
+   error (4.9–10.3), and on 10 of 78 recordings it puts sensors inside the template
+   scalp, so no forward model can be built. Fitting the ~300 digitized head-shape points
+   with a uniform template scale gives **1.9 mm (1.7–2.2)** and works on every recording.
+5. **Noise model:** the branch's covariance (empirical, first 60 s of the task) is
+   near-singular in roughly a third of the recordings, so whitening blows up (condition
+   numbers 10⁶–10⁸). Results that use it are unreliable there. The ad-hoc covariance is
+   stable everywhere. A shrinkage estimate from a pre-task baseline is the alternative.
+6. 11 sessions (subjects 23–25) were recorded with active shielding (IAS). They are
+   included, as in training, but their forward model is less exact.
+
+Full tables (both coregistrations × both noise models):
+[results/localization/audit_summary.md](results/localization/audit_summary.md).
 
 ## What the branch does
 
@@ -44,8 +62,8 @@ CPU-only, original data untouched), and the mask and inverse choices are standar
 | # | Issue | Effect | Fix |
 |---|---|---|---|
 | 1 | Subtraction `y − G_m K_m y` is an invertible linear map | Motor info fully recoverable by the decoder | Rank-reducing projection `P = I − U_k U_kᵀ` (whitened) |
-| 2 | Coregistration from 3 fiducials, no scaling | ~8 mm error; forward fails on some heads | Head-shape ICP + uniform scale (1.6–1.8 mm) |
-| 3 | Noise covariance from the first 60 s of the *task* | Brain (incl. typing) activity treated as noise; projection depends on it | Report both empirical and ad-hoc covariances; prefer a pre-task baseline |
+| 2 | Coregistration from 3 fiducials, no scaling | 7.1 mm error; forward fails on 10/78 recordings | Head-shape ICP + uniform scale (1.9 mm, all recordings) |
+| 3 | Noise covariance from the first 60 s of the *task* | Near-singular in ~1/3 of recordings (whitening blows up); brain activity treated as noise | Ad-hoc covariance (stable on all 78); or shrinkage on a pre-task baseline |
 | 4 | Output pre-filtered 1–40 Hz at 256 Hz; Brain2Qwerty uses 0.1–20 Hz at 50 Hz | Cleaned vs original differ in more than motor removal (0.1–1 Hz removed) | Apply the operator to the existing feature cache, after the same filters |
 | 5 | Writes new FIFs per recording | Re-caching ~50 GB; our raw FIFs are truncated (only the 500 Hz archive exists) | Batch-time projection on the cache (as for sensor regions) |
 | 6 | 10 mm buffer is Euclidean (crosses sulci and the midline) | Minor | Keep; report |
@@ -68,7 +86,7 @@ decoder could get back. Motor = the branch's mask, other sources = everything el
 **Main experiment (replaces "no_motor sensors").** Same model, data, cache and
 15-epoch budget as the study, with a per-recording projection applied at batch time:
 
-- `motor_proj_k` for k ∈ {20, 40}: remove the top-k motor directions (≤5% / ≤1% motor signal left).
+- `motor_proj_k` for k ∈ {10, 20}: remove the top-k motor directions (9% / 1% motor signal left).
 - `control_proj_k`: remove k directions from a non-motor region of the same size.
   The control removes *more* non-motor signal than the motor projection, so if
   motor_proj hurts more, the motor signal is what mattered.
