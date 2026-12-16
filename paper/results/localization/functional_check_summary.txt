@@ -1,0 +1,12 @@
+81 recordings
+majority         mean 0.1296  sd 0.0099  n 81
+none             mean 0.3827  sd 0.0697  n 81
+mfunc_5          mean 0.2661  sd 0.0567  n 81
+rand_5           mean 0.3565  sd 0.0730  n 81
+mfunc_10         mean 0.2214  sd 0.0455  n 81
+rand_10          mean 0.3540  sd 0.0730  n 81
+mfunc_20         mean 0.1907  sd 0.0389  n 81
+rand_20          mean 0.3522  sd 0.0709  n 81
+tpl_motor_20     mean 0.3485  sd 0.0695  n 81
+tpl_control_20   mean 0.3779  sd 0.0713  n 81
+FUNC DONE:       81 npz

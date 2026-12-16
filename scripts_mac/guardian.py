@@ -3,7 +3,8 @@
 1. Journal: per-epoch validation metrics and finished-run results are copied into
    paper/results/progress/ (small text) and committed + pushed whenever they
    change, so no result, however minor, lives only on this disk.
-2. Auto-resume: if the tuning queue is unfinished and nothing is running (reboot,
+2. Auto-resume: if the active queue (~/brain2qwerty_data/active_queue.json,
+   default: the tuning queue) is unfinished and nothing is running (reboot,
    power loss, crash), relaunch run_tuning.sh; it resumes each run from its newest
    intact checkpoint (scripts_mac/pick_ckpt.py) and skips finished runs.
 3. Battery guard: on battery below 15 %, stop the queue cleanly (never while a
@@ -34,6 +35,14 @@ PROGRESS = REPO / "paper" / "results" / "progress"
 LOG = D / "guardian.log"
 TRAIN_PAT = "brain2qwerty_v1.main train"
 QUEUE_PAT = "scripts_mac/run_tuning.sh"
+DONE_MARK = "TUNING DONE"
+NAME = "tuning"
+TLOG = TUNING / "tuning.log"
+_active = D / "active_queue.json"
+if _active.exists():  # written by the queue script that is current
+    _q = json.loads(_active.read_text())
+    TUNING, QUEUE_PAT, DONE_MARK, NAME = Path(_q["results"]), _q["script"], _q["done"], _q["name"]
+    TLOG = Path(_q["log"])
 
 
 def log(msg: str) -> None:
@@ -93,7 +102,7 @@ def write_progress(state: str, on_ac: bool, pct: int) -> bool:
     PROGRESS.mkdir(parents=True, exist_ok=True)
     runs = [run_progress(p) for p in sorted(TUNING.iterdir()) if p.is_dir() and not p.name.endswith(".ckpt")]
     runs = [r for r in runs if r["epochs_done"] or "analysis" in r]
-    path = PROGRESS / "tuning_progress.json"
+    path = PROGRESS / f"{NAME}_progress.json"
     new = json.dumps(runs, indent=1)
     changed = not path.exists() or path.read_text() != new
     if changed:
@@ -101,7 +110,7 @@ def write_progress(state: str, on_ac: bool, pct: int) -> bool:
     lines = [
         "# Run status (auto-written by scripts_mac/guardian.py)",
         "",
-        f"Queue: **{state}**.",
+        f"Queue `{NAME}`: **{state}**.",
         "",
         "| run | epochs | best val CER | last val CER | test CER (greedy) | test CER (+LM) |",
         "|---|---|---|---|---|---|",
@@ -169,8 +178,8 @@ def main() -> None:
         return
 
     on_ac, pct = battery()
-    tlog = TUNING / "tuning.log"
-    done = tlog.exists() and "TUNING DONE" in tlog.read_text()
+    tlog = TLOG
+    done = tlog.exists() and DONE_MARK in tlog.read_text()
     queue, train = pids(QUEUE_PAT), pids(TRAIN_PAT)
 
     if not on_ac and pct < 15 and (queue or train):
@@ -185,7 +194,7 @@ def main() -> None:
                 os.kill(p, signal.SIGKILL)
             queue, train = [], []
     elif restart and not done and not queue and not train and (on_ac or pct > 40):
-        log("queue unfinished and not running: relaunching run_tuning.sh (auto-resume)")
+        log(f"queue unfinished and not running: relaunching {QUEUE_PAT} (auto-resume)")
         subprocess.Popen(
             f"nohup bash {QUEUE_PAT} >> '{tlog}' 2>&1 &",
             shell=True, cwd=REPO, start_new_session=True,
@@ -196,7 +205,7 @@ def main() -> None:
     write_progress(state, on_ac, pct)
     dirty = sh("git", "status", "--porcelain", "--", str(PROGRESS.relative_to(REPO))).stdout.strip()
     if dirty and push:  # compare with git, not the last write: nothing is left uncommitted
-        runs = json.loads((PROGRESS / "tuning_progress.json").read_text())
+        runs = json.loads((PROGRESS / f"{NAME}_progress.json").read_text())
         summary = ", ".join(f"{r['run']} ep{r['epochs_done']} val {r.get('best_val_CER', '-')}" for r in runs)
         commit_and_push(summary)
     elif push and unpushed():  # retry a push that failed earlier (offline, etc.)
