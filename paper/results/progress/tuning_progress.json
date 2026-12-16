@@ -299,7 +299,7 @@
  },
  {
   "run": "paper_size",
-  "epochs_done": 15,
+  "epochs_done": 16,
   "curve": [
    {
     "epoch": 0,
@@ -390,8 +390,14 @@
     "step": 36059,
     "val_CER": 0.4209,
     "val_loss": 2.0519
+   },
+   {
+    "epoch": 15,
+    "step": 38463,
+    "val_CER": 0.4091,
+    "val_loss": 2.0515
    }
   ],
-  "best_val_CER": 0.4209
+  "best_val_CER": 0.4091
  }
 ]
