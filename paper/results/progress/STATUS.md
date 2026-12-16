@@ -5,6 +5,6 @@ Queue `motor_func`: **running**.
 | run | epochs | best val CER | last val CER | test CER (greedy) | test CER (+LM) |
 |---|---|---|---|---|---|
 | mfunc_10 | 15 | 0.684 | 0.684 | 0.675 | 0.639 |
-| rand_10 | 13 | 0.509 | 0.510 | - | - |
+| rand_10 | 14 | 0.507 | 0.507 | - | - |
 
-_Updated 2026-12-16 15:11_
+_Updated 2026-12-16 15:21_
