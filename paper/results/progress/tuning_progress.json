@@ -1,7 +1,7 @@
 [
  {
   "run": "frac0.25_steps",
-  "epochs_done": 49,
+  "epochs_done": 51,
   "curve": [
    {
     "epoch": 0,
@@ -296,6 +296,18 @@
     "step": 7496,
     "val_CER": 0.6277,
     "val_loss": 4.2793
+   },
+   {
+    "epoch": 49,
+    "step": 7649,
+    "val_CER": 0.6271,
+    "val_loss": 4.291
+   },
+   {
+    "epoch": 50,
+    "step": 7802,
+    "val_CER": 0.6288,
+    "val_loss": 4.2911
    }
   ],
   "best_val_CER": 0.6268
