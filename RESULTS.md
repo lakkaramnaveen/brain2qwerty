@@ -117,7 +117,11 @@ with the language model. All experiments here use the same settings, so the
 ## Caveats
 
 - Sensor groups are a coarse stand-in for brain areas, because magnetic fields
-  spread several centimetres.
+  spread several centimetres. A lead-field audit (see
+  [paper/source_localization.md](paper/source_localization.md)) puts a number on it:
+  the sensors kept in "no motor" still carry roughly 40–65% of the motor-cortex
+  signal. The +0.040 cost of removing them is therefore a **lower bound** on how much
+  the decoder relies on motor cortex.
 - One training run per experiment; the confidence intervals reflect variation
   across test sentences, not across training runs.
 - Participants are healthy typists. Removing motor sensors is a proxy for, not a
@@ -125,9 +129,11 @@ with the language model. All experiments here use the same settings, so the
 
 ## What's next
 
-- **Source-space analysis:** use the head-shape points stored with each recording
-  to place the sensors on a template brain, then remove the activity that comes
-  from motor cortex itself, instead of removing sensors.
+- **Source-space analysis (in progress):** use the head-shape points stored with each
+  recording to place the sensors on a template brain, then project out every signal
+  direction that motor cortex can produce, with a same-size control. Plan, audit and
+  a review of the forward-subtraction approach:
+  [paper/source_localization.md](paper/source_localization.md).
 - **A size-matched control:** remove 78 sensors *away* from motor cortex, to check
   that the 0.04 cost comes from losing motor information and not just from losing
   sensors.
