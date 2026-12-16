@@ -22,6 +22,7 @@ from neuraltrain.optimizers import LightningOptimizer
 from neuraltrain.utils import WandbLoggerConfig
 
 from . import transforms as _transforms  # noqa: F401  (registers EventsTransforms)
+from . import motor_projection as _motor_projection  # noqa: F401  (registers ProjectedMegExtractor)
 from .callbacks import LogSentencePredictions
 from .metrics import CER
 from .pl_module import BrainModule

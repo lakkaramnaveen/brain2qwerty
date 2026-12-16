@@ -87,6 +87,9 @@ def apply_local_overrides(cfg: dict) -> dict:
     - Apple Silicon: fewer loader workers, no pinned memory (unsupported on MPS).
     - ``BRAIN2QWERTY_SENSORS``: sensor-region preset (see ``sensor_regions.py``),
       e.g. ``no_motor`` or ``language``; default keeps all MEG sensors.
+    - ``BRAIN2QWERTY_PROJECTION``: per-recording source-subspace projection
+      applied at batch time (see ``motor_projection.py``), e.g. ``motor_20``,
+      ``control_20`` or ``ssp_0`` (the matched nothing-removed reference).
     - ``BRAIN2QWERTY_SUBJECTS``: comma-separated subjects to train on, e.g.
       ``S1,S2,S3`` (changes the test set too).
     - ``BRAIN2QWERTY_TRAIN_FRACTION``: keep this fraction of training sentences,
@@ -126,6 +129,12 @@ def apply_local_overrides(cfg: dict) -> dict:
     if region != "all":
         data["sensor_region"] = region
         cfg["output_dir"] = str(Path(cfg["output_dir"]) / f"sensors_{region}")
+    projection = os.environ.get("BRAIN2QWERTY_PROJECTION")
+    if projection:
+        data["neuro"] = dict(data["neuro"], name="ProjectedMegExtractor", projection=projection)
+        if os.environ.get("BRAIN2QWERTY_PROJECTOR_DIR"):
+            data["neuro"]["projector_dir"] = os.environ["BRAIN2QWERTY_PROJECTOR_DIR"]
+        cfg["output_dir"] = str(Path(cfg["output_dir"]) / f"proj_{projection}")
     subjects = os.environ.get("BRAIN2QWERTY_SUBJECTS")
     if subjects:
         subs = [s.strip() for s in subjects.split(",") if s.strip()]
