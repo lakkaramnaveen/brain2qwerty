@@ -128,7 +128,15 @@ def main():
     t0 = time.time()
     subjects_dir = Path(mne.datasets.fetch_fsaverage(verbose=False)).parent
 
-    raw = mne.io.read_raw_fif(args.raw, preload=False, verbose="ERROR")
+    # Some sessions (subjects 23-25) were recorded with internal active shielding
+    # (IAS). Training reads them as-is (neuralset sets allow_maxshield), so we do
+    # too, but flag them: the forward model ignores the IAS compensation fields.
+    try:
+        raw = mne.io.read_raw_fif(args.raw, preload=False, verbose="ERROR")
+        ias = False
+    except ValueError:  # "contains raw Internal Active Shielding data"
+        raw = mne.io.read_raw_fif(args.raw, preload=False, allow_maxshield=True, verbose="ERROR")
+        ias = True
     meg = raw.copy().pick("meg").crop(0, 60).load_data(verbose="ERROR")
     meg.filter(1, 40, verbose="ERROR")
     info = meg.info
@@ -147,7 +155,7 @@ def main():
 
     report = {"raw": str(args.raw), "spacing": args.spacing, "buffer_mm": args.buffer_mm,
               "n_sources": int(len(motor)), "n_motor_sources": int(motor.sum()),
-              "n_control_sources": int(control.sum()), "coreg": {}, "results": {}}
+              "n_control_sources": int(control.sum()), "maxshield_ias": ias, "coreg": {}, "results": {}}
     for cname, (trans, scale, dist) in coregs(raw.info, subjects_dir).items():
         report["coreg"][cname] = dist
         src_c, bem_c = (src, bem) if cname == "fiducials_only" else scaled_model(src, subjects_dir, scale)
