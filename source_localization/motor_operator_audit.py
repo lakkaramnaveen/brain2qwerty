@@ -78,18 +78,44 @@ def energy(W, M, G):
 
 
 def coregs(info, subjects_dir):
+    """(trans, scale, distances) for two coregistrations of fsaverage to this head.
+
+    ``fiducials_only`` repeats the localization branch (3 points, rigid).
+    ``headshape_scaled`` adds ICP on the digitized head shape with a uniform
+    scale, so heads larger or smaller than the template fit (otherwise sensors
+    can end up inside the template scalp)."""
     out = {}
-    for name, icp in (("fiducials_only", False), ("fiducials_plus_headshape", True)):
+    for name, icp in (("fiducials_only", False), ("headshape_scaled", True)):
         c = mne.coreg.Coregistration(info, "fsaverage", subjects_dir, fiducials="auto")
         c.fit_fiducials(verbose="ERROR")
         if icp:
+            c.set_scale_mode("uniform")
             c.fit_icp(n_iterations=40, nasion_weight=2.0, verbose="ERROR")
             c.omit_head_shape_points(distance=5.0 / 1000)  # outliers (e.g. glasses, nose)
             c.fit_icp(n_iterations=40, nasion_weight=2.0, verbose="ERROR")
         d = c.compute_dig_mri_distances() * 1000
-        out[name] = (c.trans, {"mean_mm": float(d.mean()), "median_mm": float(np.median(d)),
-                               "p90_mm": float(np.percentile(d, 90)), "n_points": int(len(d))})
+        out[name] = (c.trans, float(c.scale[0]), {
+            "mean_mm": float(d.mean()), "median_mm": float(np.median(d)),
+            "p90_mm": float(np.percentile(d, 90)), "n_points": int(len(d)),
+            "scale": float(c.scale[0])})
     return out
+
+
+def scaled_model(src, subjects_dir, scale):
+    """Uniformly scaled copies of the source space and a 1-layer (inner skull) BEM.
+
+    A single-compartment BEM is the standard for MEG; the scale matches
+    mne.scale_mri (uniform scaling about the MRI origin)."""
+    import copy
+
+    src_s = copy.deepcopy(src)
+    for s in src_s:
+        s["rr"] = s["rr"] * scale
+    surf = mne.read_bem_surfaces(
+        subjects_dir / "fsaverage" / "bem" / "fsaverage-inner_skull-bem.fif", verbose="ERROR")[0]
+    surf["rr"] = surf["rr"] * scale
+    bem = mne.make_bem_solution([surf], verbose="ERROR")
+    return src_s, bem
 
 
 def main():
@@ -122,10 +148,16 @@ def main():
     report = {"raw": str(args.raw), "spacing": args.spacing, "buffer_mm": args.buffer_mm,
               "n_sources": int(len(motor)), "n_motor_sources": int(motor.sum()),
               "n_control_sources": int(control.sum()), "coreg": {}, "results": {}}
-    for cname, (trans, dist) in coregs(raw.info, subjects_dir).items():
+    for cname, (trans, scale, dist) in coregs(raw.info, subjects_dir).items():
         report["coreg"][cname] = dist
-        fwd = mne.make_forward_solution(info, trans=trans, src=src, bem=bem, meg=True, eeg=False,
-                                        mindist=5.0, verbose="ERROR")
+        src_c, bem_c = (src, bem) if cname == "fiducials_only" else scaled_model(src, subjects_dir, scale)
+        try:
+            fwd = mne.make_forward_solution(info, trans=trans, src=src_c, bem=bem_c, meg=True,
+                                            eeg=False, mindist=5.0, verbose="ERROR")
+        except RuntimeError as e:  # e.g. sensors inside the unscaled template scalp
+            report["results"][cname] = {"error": str(e)}
+            print(cname, "FAILED:", e, flush=True)
+            continue
         fwd = mne.convert_forward_solution(fwd, surf_ori=True, force_fixed=False, use_cps=True, verbose="ERROR")
         G = mne.convert_forward_solution(fwd, surf_ori=True, force_fixed=True, use_cps=True,
                                          verbose="ERROR")["sol"]["data"].astype(np.float64)
