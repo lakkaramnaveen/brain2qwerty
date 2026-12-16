@@ -149,16 +149,22 @@
  },
  {
   "run": "mfunc_20",
-  "epochs_done": 1,
+  "epochs_done": 2,
   "curve": [
    {
     "epoch": 0,
     "step": 600,
     "val_CER": 0.8785,
     "val_loss": 2.7449
+   },
+   {
+    "epoch": 1,
+    "step": 1201,
+    "val_CER": 0.8579,
+    "val_loss": 2.7401
    }
   ],
-  "best_val_CER": 0.8785
+  "best_val_CER": 0.8579
  },
  {
   "run": "prepress_mfunc_10",
