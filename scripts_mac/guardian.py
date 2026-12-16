@@ -121,7 +121,17 @@ def write_progress(state: str, on_ac: bool, pct: int) -> bool:
     return changed
 
 
+def git_busy() -> bool:
+    """A merge/rebase/cherry-pick in progress, or another git process holds the index."""
+    g = REPO / ".git"
+    return any((g / n).exists() for n in
+               ("MERGE_HEAD", "REBASE_HEAD", "CHERRY_PICK_HEAD", "rebase-merge", "rebase-apply", "index.lock"))
+
+
 def commit_and_push(reason: str) -> None:
+    if git_busy():
+        log("git busy (merge/rebase in progress): commit deferred")
+        return
     sh("git", "add", str(PROGRESS.relative_to(REPO)))
     if sh("git", "diff", "--cached", "--quiet").returncode == 0:
         return
