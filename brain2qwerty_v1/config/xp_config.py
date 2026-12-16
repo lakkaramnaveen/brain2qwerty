@@ -98,6 +98,8 @@ def apply_local_overrides(cfg: dict) -> dict:
       -0.2,0.5). ``-0.5,0.5`` ends at the key press (no post-press feedback).
     - ``BRAIN2QWERTY_PROFILE=fast``: encoder width 1024, batch 256 (sweeps).
     - ``BRAIN2QWERTY_EPOCHS`` / ``BRAIN2QWERTY_WORKERS``: quick overrides.
+    - ``BRAIN2QWERTY_SEED``: training seed (default 33; the split seed is fixed,
+      so the test set stays the same). Replicates a run.
     - ``BRAIN2QWERTY_RESUME_CKPT=path``: continue an interrupted fit from a
       full Lightning checkpoint. ``BRAIN2QWERTY_SAVE_LAST=1`` also keeps
       last.ckpt each epoch on the Mac, so any crash can be resumed.
@@ -157,6 +159,9 @@ def apply_local_overrides(cfg: dict) -> dict:
         start, duration = (float(x) for x in window.split(","))
         data["start"], data["duration"] = start, duration
         cfg["output_dir"] = str(Path(cfg["output_dir"]) / f"win{start:+g}_{duration:g}")
+    if os.environ.get("BRAIN2QWERTY_SEED"):
+        cfg["seed"] = int(os.environ["BRAIN2QWERTY_SEED"])
+        cfg["output_dir"] = str(Path(cfg["output_dir"]) / f"seed{cfg['seed']}")
     if "BRAIN2QWERTY_EPOCHS" in os.environ:
         cfg["n_epochs"] = int(os.environ["BRAIN2QWERTY_EPOCHS"])
     if os.environ.get("BRAIN2QWERTY_TEST_CKPT"):  # "best": test the best-val weights
