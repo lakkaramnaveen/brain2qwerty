@@ -149,7 +149,7 @@
  },
  {
   "run": "mfunc_10_s34",
-  "epochs_done": 4,
+  "epochs_done": 5,
   "curve": [
    {
     "epoch": 0,
@@ -174,8 +174,14 @@
     "step": 2403,
     "val_CER": 0.7866,
     "val_loss": 2.6153
+   },
+   {
+    "epoch": 4,
+    "step": 3004,
+    "val_CER": 0.7712,
+    "val_loss": 2.5942
    }
   ],
-  "best_val_CER": 0.7866
+  "best_val_CER": 0.7712
  }
 ]
