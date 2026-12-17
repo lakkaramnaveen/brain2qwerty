@@ -1,16 +1,20 @@
-# Research watch 2026-12-16 20:07 (America/Chicago)
+# Research watch 2026-12-17 08:06 (America/Chicago)
 
 **TL;DR**
-- Nothing new since the 2026-12-16 08:06 digest. No new commits on `origin/main`, `upstream/main`, `azeezah/localization` (tip still [ed7ccc1](https://github.com/lakkaramnaveen/brain2qwerty/commit/ed7ccc1)), or any other non-research branch.
-- No new papers found (three searches: Brain2Qwerty follow-ups, non-invasive typing/handwriting/speech decoding, EnglishBCBL release). EnglishBCBL is still unreleased.
-- One caveat on the last digest: a search snippet describes [arXiv 2609.40359](https://arxiv.org/abs/2609.40359) as finding that *synthetic* signals drop accuracy to near chance (reading the 12-16 digest, it said 22.0% vs 22.3%). Results conflict; re-read the paper before relying on either.
-- **Action needed: no** new action. The 12-16 recommendations (esp. telling Azeezah that forward-subtraction is an invertible remix) still stand.
+- No new commits on `origin/main`, `upstream/main` (both [5f98896](https://github.com/lakkaramnaveen/brain2qwerty/commit/5f98896)), `azeezah/localization` (still [ed7ccc1](https://github.com/lakkaramnaveen/brain2qwerty/commit/ed7ccc1)), `fix/conformer-padding-lengths`, `readme` or the Dependabot branches.
+- No new relevant papers. Three peripheral items surfaced for the first time (a review, a PNPL competition paper, HDND); none changes our plan. EnglishBCBL is still unreleased.
+- The 12-16 20:07 caveat on [arXiv 2609.40359](https://arxiv.org/abs/2609.40359) is still unresolved: arxiv.org is not reachable from this session, so I could not re-read the paper. A search snippet today says synthetic signals drop balanced character accuracy from 37.0% to 6.5%, which conflicts with the 22.0% vs 22.3% in the 12-16 digest.
+- **Action needed: no.** The 12-16 recommendations still stand.
 
 ## Repo changes
-None. origin/main = upstream/main = 5f98896; `azeezah/localization`, `fix/conformer-padding-lengths`, `readme`, Dependabot branches unchanged.
+None on the watched branches. (`mac-mps-research` has new commits, e.g. [d803226](https://github.com/lakkaramnaveen/brain2qwerty/commit/d803226), a seed-34 replicate. That is our own branch and out of scope here.)
 
 ## New papers
-None new. arXiv.org was not directly fetchable, so this rests on search results only.
+Nothing relevant. First-time mentions, judged only from search snippets:
+- [arXiv 2609.27650](https://arxiv.org/pdf/2609.27650), review of brain-to-language decoding. It may be a useful citation source. No plan change.
+- [arXiv 2609.03231](https://arxiv.org/pdf/2609.03231), 2026 PNPL competition (LibriBrain100 word classification and cross-subject generalisation). It is listening, not typing, so it is irrelevant to our question.
+- HDND, [arXiv 2609.24095](https://arxiv.org/abs/2609.24095), hierarchical decoder for multilingual word/character retrieval from EEG/MEG. It was seen only in a reference list, so its claims are unverified. Skim only.
+- The Brain2Qwerty v2 snippet mentions an OPM helmet of about 150 sensors for deployment. That is a discussion point, not a result.
 
 ## Recommendations
-Unchanged from [2026-12-16-0806](2026-12-16-0806.md).
+Unchanged from [2026-12-16-0806](2026-12-16-0806.md). One addition: allow arxiv.org in the routine's network settings, or re-read 2609.40359 by hand, to settle the synthetic-signal numbers.
