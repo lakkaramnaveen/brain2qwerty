@@ -1,15 +1,21 @@
 [
  {
   "run": "mkeep_10",
-  "epochs_done": 1,
+  "epochs_done": 2,
   "curve": [
    {
     "epoch": 0,
     "step": 600,
     "val_CER": 0.8232,
     "val_loss": 2.8411
+   },
+   {
+    "epoch": 1,
+    "step": 1201,
+    "val_CER": 0.6952,
+    "val_loss": 2.4135
    }
   ],
-  "best_val_CER": 0.8232
+  "best_val_CER": 0.6952
  }
 ]
