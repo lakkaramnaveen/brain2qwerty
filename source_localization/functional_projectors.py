@@ -16,6 +16,8 @@ units:
    ``rand_k``:   same with k random orthonormal whitened directions (seeded per
    recording), the dimension-matched control.
    Rows are rescaled by 1 / IQR(P x) on the recording, as in build_projectors.
+   With ``--keep``: ``mkeep_k`` = W^-1 U_k U_k^T W keeps only the k patterns
+   (sufficiency test) and ``rkeep_k`` keeps k random whitened directions.
 
 Check, before any GPU time: a shrinkage-LDA key classifier per recording,
 trained on training windows and tested on val+test windows, for no projection,
@@ -85,6 +87,7 @@ def main() -> None:
     ap.add_argument("--subjects", default="")
     ap.add_argument("--ks", default="5,10,20")
     ap.add_argument("--no-check", action="store_true")
+    ap.add_argument("--keep", action="store_true", help="build mkeep_k/rkeep_k instead")
     args = ap.parse_args()
     ks = [int(k) for k in args.ks.split(",")]
     args.out.mkdir(parents=True, exist_ok=True)
@@ -136,8 +139,11 @@ def main() -> None:
         ops, sv_frac = {}, {}
         S = np.linalg.svd(np.concatenate(cols, 1), compute_uv=False) ** 2
         for k in ks:
-            for name, B in (("mfunc", U[:, :k]), ("rand", R[:, :k])):
-                P = Winv @ (np.eye(len(C)) - B @ B.T) @ W
+            pairs = (("mkeep", U[:, :k]), ("rkeep", R[:, :k])) if args.keep else \
+                (("mfunc", U[:, :k]), ("rand", R[:, :k]))
+            for name, B in pairs:
+                keep = B @ B.T
+                P = Winv @ (keep if args.keep else np.eye(len(C)) - keep) @ W
                 ops[f"{name}_{k}"] = (P / iqr_rows(P, X_all)[:, None]).astype(np.float32)
             sv_frac[k] = round(float(S[:k].sum() / S.sum()), 3)
         np.savez(args.out / f"{key}.npz", ch_names=np.array(names), meta=json.dumps(
