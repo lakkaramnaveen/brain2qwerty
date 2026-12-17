@@ -5,6 +5,6 @@ Queue `motor_func_seeds`: **running**.
 | run | epochs | best val CER | last val CER | test CER (greedy) | test CER (+LM) |
 |---|---|---|---|---|---|
 | all_s34 | 15 | 0.437 | 0.437 | 0.420 | 0.376 |
-| mfunc_10_s34 | 5 | 0.771 | 0.771 | - | - |
+| mfunc_10_s34 | 6 | 0.756 | 0.756 | - | - |
 
-_Updated 2026-12-16 22:13_
+_Updated 2026-12-16 22:18_
