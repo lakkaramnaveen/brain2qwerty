@@ -1,11 +1,11 @@
 # Run status (auto-written by scripts_mac/guardian.py)
 
-Queue `motor_func_seeds`: **running**.
+Queue `motor_func_seeds`: **done**.
 
 | run | epochs | best val CER | last val CER | test CER (greedy) | test CER (+LM) |
 |---|---|---|---|---|---|
 | all_s34 | 15 | 0.437 | 0.437 | 0.420 | 0.376 |
 | mfunc_10_s34 | 15 | 0.700 | 0.702 | 0.695 | 0.652 |
-| rand_10_s34 | 14 | 0.488 | 0.488 | - | - |
+| rand_10_s34 | 15 | 0.488 | 0.488 | 0.464 | 0.428 |
 
-_Updated 2026-12-17 01:19_
+_Updated 2026-12-17 01:29_
