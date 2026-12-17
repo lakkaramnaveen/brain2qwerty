@@ -5,6 +5,6 @@ Queue `motor_keep`: **running**.
 | run | epochs | best val CER | last val CER | test CER (greedy) | test CER (+LM) |
 |---|---|---|---|---|---|
 | mkeep_10 | 15 | 0.461 | 0.461 | 0.450 | 0.404 |
-| rkeep_10 | 7 | 0.779 | 0.779 | - | - |
+| rkeep_10 | 8 | 0.771 | 0.771 | - | - |
 
-_Updated 2026-12-17 14:56_
+_Updated 2026-12-17 15:06_
