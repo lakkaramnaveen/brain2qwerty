@@ -1,15 +1,21 @@
 [
  {
   "run": "all_s34",
-  "epochs_done": 1,
+  "epochs_done": 2,
   "curve": [
    {
     "epoch": 0,
     "step": 600,
     "val_CER": 0.8462,
     "val_loss": 2.748
+   },
+   {
+    "epoch": 1,
+    "step": 1201,
+    "val_CER": 0.7308,
+    "val_loss": 2.5292
    }
   ],
-  "best_val_CER": 0.8462
+  "best_val_CER": 0.7308
  }
 ]
