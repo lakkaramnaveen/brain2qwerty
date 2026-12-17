@@ -297,7 +297,7 @@
  },
  {
   "run": "rand_10_s34",
-  "epochs_done": 9,
+  "epochs_done": 10,
   "curve": [
    {
     "epoch": 0,
@@ -352,8 +352,14 @@
     "step": 5408,
     "val_CER": 0.5073,
     "val_loss": 1.8559
+   },
+   {
+    "epoch": 9,
+    "step": 6009,
+    "val_CER": 0.5012,
+    "val_loss": 1.849
    }
   ],
-  "best_val_CER": 0.5073
+  "best_val_CER": 0.5012
  }
 ]
