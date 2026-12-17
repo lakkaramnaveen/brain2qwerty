@@ -1,0 +1,94 @@
+# Is Brain2Qwerty decoding motor activity? A functional motor-subspace study
+
+![Motor study](motor_study.png)
+
+Full table: [`table.md`](table.md) (regenerate both with `python paper/make_motor_figure.py`).
+
+## Question
+
+Brain2Qwerty v1 decodes typed characters from MEG windows locked to each key
+press. Does it read language, or the hand movements of typing? Removing an
+anatomical motor-cortex template does not answer this. The template was not
+selective for the keystroke response in 4 of 8 subjects
+([`../localization/keystroke_localizer.md`](../localization/keystroke_localizer.md)).
+So we defined the motor signal from the data instead.
+
+## Method
+
+Per recording, using training sentences only (`source_localization/functional_projectors.py`):
+
+1. Take keystroke-locked windows exactly as the network sees them (cache units,
+   -0.2 to +0.3 s at 50 Hz, baseline, clamp).
+2. Whiten with W = C^-1/2, where C is the shrunk sensor covariance of the training windows.
+3. Average the whitened response per key over the peri-press window (-0.1 to +0.1 s),
+   weighting each key by sqrt(n). The top-k singular vectors U_k are the
+   **functional motor subspace**: the sensor patterns that differ most between
+   keys at the moment of the press.
+4. Build the operators:
+   - **remove**: P = W^-1 (I - U_k U_k^T) W
+   - **keep only**: P = W^-1 U_k U_k^T W
+   - **controls**: the same with k random orthonormal whitened directions.
+5. Rescale rows by 1/IQR as in the cache, and apply the operator inside the
+   feature extractor (`brain2qwerty_v1/motor_projection.py`) before baseline and clamp.
+
+Training: full study (19 participants, 521 test sentences), fast profile, 15
+epochs, last-epoch test, identical splits. Training seeds 33 and 34 where marked.
+Chance is the CER of predictions shuffled across sentences (0.715).
+
+## Results (test CER, greedy; language model in the table)
+
+| | Seed 33 | Seed 34 |
+|---|---|---|
+| Baseline, all data | 0.418 | 0.420 |
+| Remove 10 random directions | 0.485 | 0.464 |
+| **Remove 10 motor patterns** | **0.675** | **0.695** |
+| Remove 20 motor patterns | 0.706 | |
+| Pre-press window (-0.5 to 0 s), baseline | 0.507 | |
+| Pre-press, remove 10 random | 0.539 | |
+| **Pre-press, remove 10 motor** | **0.731** | |
+| **Keep only 10 motor patterns** | **0.450** | *pending* |
+| Keep only 10 random directions | 0.766 | *pending* |
+
+1. **Necessary.** Removing 10 motor patterns (3% of about 293 dimensions) costs
+   +0.26 to +0.28 CER. Removing 10 random directions costs +0.04 to +0.07. With 20
+   patterns removed, decoding is at chance. The non-overlapping CIs and the two
+   seeds agree.
+2. **Not just the post-press feedback.** Using only the 500 ms *before* each press,
+   removing the motor patterns puts decoding at chance (0.731), while random
+   removal costs +0.03. What can be decoded before the press is motor preparation.
+3. **Sufficient.** A decoder that sees *only* the 10 motor patterns reaches 0.450.
+   That is about 90% of the baseline's gain over chance: (0.715 - 0.450) /
+   (0.715 - 0.419). Ten random directions decode nothing (0.766, worse than chance).
+4. **The keyboard-layout error signature tracks the motor subspace.** Neighbour-key
+   errors (chance 0.19) are 0.40 at baseline and 0.37 with only the motor
+   patterns. They fall to 0.21-0.26 once the motor patterns are removed, and to
+   0.18 with only random directions.
+5. A linear check agrees (shrinkage LDA, held-out key accuracy, 81 recordings):
+   all data 0.383; motor 10 only 0.371; random 10 only 0.153; majority 0.130.
+
+## Interpretation
+
+Brain2Qwerty v1's character decoding rests almost entirely on a
+low-dimensional, keystroke-locked motor representation, present already during
+movement preparation. This is consistent with the original paper's observation
+that errors follow the keyboard layout. What remains after linear removal
+(0.675-0.706 vs 0.715 chance) is an upper bound on any non-motor (e.g.
+linguistic) information this decoder can use. The language model improves CER by a
+similar 0.04-0.07 in every condition, even when the brain input decodes at or
+below chance. That is consistent with its benefit coming from the text prior
+rather than from linguistic information in the MEG.
+
+## Caveats
+
+- **Removal is linear and per recording.** A non-linear motor code could survive
+  removal, but that would only make the non-motor bound looser, not tighter.
+- **The subspace is fit on training sentences and supervised by key identity.**
+  Test sentences never enter it.
+- **Some runs have one seed:** `mfunc_20`, the pre-press runs, and the keep-only
+  runs until seed 34 lands. The random directions are fixed per recording, so
+  seeds vary only the network.
+- **Edge transients.** The first and last ~40 s of each recording carry high-pass
+  edge transients in the cache (from large DC offsets). This affects all
+  conditions equally.
+- **Settings.** Fast profile (hidden 1024, 15 epochs). Absolute CERs are higher
+  than the paper's 0.29, but the comparisons are like for like.
