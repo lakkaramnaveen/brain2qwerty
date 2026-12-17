@@ -1,0 +1,92 @@
+{
+ "n_sentences": 521,
+ "top1_acc": 0.21432862721537999,
+ "top5_acc": 0.6051366776809853,
+ "hand_error_rate": 0.39826161299515533,
+ "within_hand_acc": 0.3623016812692399,
+ "neighbour_error_frac": 0.20982142857142858,
+ "neighbour_error_chance": 0.19384615384615383,
+ "n_keystrokes": 19974,
+ "cer_prior_constant": [
+  0.8711878569238064,
+  0.8696232570239208,
+  0.8728478611290833
+ ],
+ "cer_shuffled_sentence": [
+  0.7154029512328232,
+  0.6995128923724295,
+  0.7310563222704001
+ ],
+ "cer_greedy": [
+  0.731458042523865,
+  0.7252218557150371,
+  0.737709404073668
+ ],
+ "lm_corpus_chars": 30005399,
+ "lm_corpus_lines_dropped_leakage": 0,
+ "cer_by_weight": {
+  "0.0": 0.731458042523865,
+  "0.25": 0.6735961147138287,
+  "0.5": 0.669685196515742,
+  "0.75": 0.6757401716415532,
+  "1.0": 0.6788879659325289,
+  "1.5": 0.6855068259740871,
+  "2.0": 0.6901212406971067
+ },
+ "lm_weight_chosen": [
+  0.5,
+  0.5
+ ],
+ "cer_lm_crossfit": [
+  0.669685196515742,
+  0.6627604984628908,
+  0.6768360961702202
+ ],
+ "cer_lm_only_control": [
+  0.8302262639483357,
+  0.8262450338729844,
+  0.834220748160589
+ ],
+ "examples": [
+  {
+   "typed": "stigacion recoge los conocimientoa",
+   "greedy": "las oneeoe ssdiippoe        ciaaas",
+   "lm": "las periores de pone de la comando"
+  },
+  {
+   "typed": "worias reducen los numeros",
+   "greedy": "el jeeeeocee   s   eeeiios",
+   "lm": "el secrece en las periodos"
+  },
+  {
+   "typed": "les contienen la opcion",
+   "greedy": "ll cccee  ii    ccc nms",
+   "lm": "las linea iii sencillos"
+  },
+  {
+   "typed": "dido merece las atenciones",
+   "greedy": "es    iies  lls   lsiienos",
+   "lm": "es el rio de las salicanos"
+  },
+  {
+   "typed": "la fuerza atrae el electron primero",
+   "greedy": "las ecniieenarion  lle  n   llpaaas",
+   "lm": "las cincinerario a los anos llamado"
+  },
+  {
+   "typed": "los niaos mayores acaba la escuela",
+   "greedy": "las pooseeiiiineessoinee    eiiios",
+   "lm": "las posee canones son es en casion"
+  },
+  {
+   "typed": "las estadisticas robsutas siguen la distribucion",
+   "greedy": "las intr cciiin s  lppea ooiiiioo    serrcid aos",
+   "lm": "las intracion en el presenciando la sierra a pes"
+  },
+  {
+   "typed": "la investigacion real recoge los conocimientos",
+   "greedy": "los cceerenes    lellaoosiiill  ssssn osccmnes",
+   "lm": "los cientenas se le presencillos los no imanes"
+  }
+ ]
+}
