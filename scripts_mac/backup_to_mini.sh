@@ -20,7 +20,7 @@ fi
 cd "$D" || exit 1
 nice -n 10 rsync -a --partial --exclude '*.ckpt' --exclude 'backup.lock' -e "$SSH" \
   archive500 weights results localization lm studies cache \
-  pipeline_state.json guardian.log active_queue.json \
+  pipeline_state.json guardian.log active_queue.json repo.bundle \
   "$HOST:$DEST/" >> "$LOG" 2>&1
 rc=$?
 used=$($SSH "$HOST" "du -sh $DEST | cut -f1" 2>/dev/null)

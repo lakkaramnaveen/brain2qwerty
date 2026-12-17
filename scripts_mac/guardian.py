@@ -168,6 +168,23 @@ def ckpt_being_written() -> bool:
     return any(now - p.stat().st_mtime < 120 for p in TUNING.rglob("*.ckpt"))
 
 
+def refresh_bundle() -> None:
+    """Whole-repo git bundle in the data dir, so backup_to_mini.sh (which launchd
+    cannot point at Desktop) also copies code and write-ups off this Mac.
+    Rewritten only when some ref moved."""
+    bundle, refs = D / "repo.bundle", D / "repo.bundle.refs"
+    now = sh("git", "for-each-ref", "--format=%(objectname) %(refname)").stdout
+    if bundle.exists() and refs.exists() and refs.read_text() == now:
+        return
+    tmp = D / "repo.bundle.tmp"
+    r = sh("git", "bundle", "create", str(tmp), "--all", timeout=300)
+    if r.returncode == 0:
+        tmp.replace(bundle)
+        refs.write_text(now)
+    else:
+        log(f"bundle failed: {r.stderr.strip()[:200]}")
+
+
 def main() -> None:
     push = "--no-push" not in sys.argv
     restart = "--no-restart" not in sys.argv
@@ -201,6 +218,10 @@ def main() -> None:
         )
         queue = [0]
 
+    try:
+        refresh_bundle()
+    except Exception as e:  # never let the backup aid break the guardian
+        log(f"bundle error: {e}")
     state = "done" if done else ("running" if (queue or train) else "stopped")
     write_progress(state, on_ac, pct)
     dirty = sh("git", "status", "--porcelain", "--", str(PROGRESS.relative_to(REPO))).stdout.strip()
