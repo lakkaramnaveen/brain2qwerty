@@ -4,7 +4,7 @@
 # Skips Lightning checkpoints (*.ckpt, 3-7 GB, transient; fp16 weights are kept).
 # Installed copy: ~/brain2qwerty_data/bin/backup_to_mini.sh (launchd cannot read ~/Desktop).
 set -uo pipefail
-HOST="${MINI:-naveenkumarlakkaram@mac-mini.lan}"
+HOST="${MINI:-naveenkumarlakkaram@Naveens-Mac-mini.local}"
 DEST="brain2qwerty_backup"
 D="$HOME/brain2qwerty_data"
 LOG="$D/backup.log"
