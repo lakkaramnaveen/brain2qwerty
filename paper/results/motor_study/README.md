@@ -50,6 +50,7 @@ Chance is the CER of predictions shuffled across sentences (0.715).
 | Keep only 10 random directions | 0.766 | 0.766 |
 | Keep only 5 motor patterns | 0.460 | 0.454 |
 | Keep only 3 motor patterns | 0.494 | 0.490 |
+| Keep only 10 motor patterns, code from another day | 0.524 | |
 
 1. **Necessary.** Removing 10 motor patterns (3% of about 293 dimensions) costs
    +0.26 to +0.28 CER. Removing 10 random directions costs +0.04 to +0.07. With 20
@@ -100,6 +101,12 @@ Chance is the CER of predictions shuffled across sentences (0.715).
      B's own random 10 directions 0.153.
    - The motor code is stable within a session. Across days it partly survives,
      probably because head position in the MEG helmet changes between visits.
+   - **The deep decoder agrees.** It was trained on only the 10 motor patterns, each
+     recording using the code learned on another day (`xkeep_10`; 77 of 81
+     recordings, the other 4 use another block of the same day). It reaches
+     0.524 [0.513-0.535] against 0.450 with each recording's own code. That is 65%
+     instead of 90% of the baseline's gain over chance, matching the linear 69%.
+     One seed.
    - A practical motor-based decoder would need a short recalibration per
      session, or head-position correction.
 

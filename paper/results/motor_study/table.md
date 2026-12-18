@@ -24,5 +24,6 @@ Chance: CER 0.715 (shuffled sentences); neighbour-key errors 0.194.
 | Keep only directions (window -0.2..+0.3 s) | motor 5 only | 34 | 0.454 [0.442-0.466] | 0.411 | 0.537 | 0.363 |
 | Keep only directions (window -0.2..+0.3 s) | motor 3 only | 33 | 0.494 [0.482-0.505] | 0.450 | 0.496 | 0.357 |
 | Keep only directions (window -0.2..+0.3 s) | motor 3 only | 34 | 0.490 [0.479-0.501] | 0.454 | 0.500 | 0.356 |
+| Keep only directions (window -0.2..+0.3 s) | motor 10, other-day code | 33 | 0.524 [0.513-0.535] | 0.484 | 0.461 | 0.351 |
 | Keep only directions (window -0.2..+0.3 s) | random 10 only | 33 | 0.766 [0.761-0.771] | 0.699 | 0.193 | 0.182 |
 | Keep only directions (window -0.2..+0.3 s) | random 10 only | 34 | 0.766 [0.761-0.771] | 0.711 | 0.187 | 0.186 |
