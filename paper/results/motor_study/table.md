@@ -9,9 +9,13 @@ Chance: CER 0.715 (shuffled sentences); neighbour-key errors 0.194.
 | Remove directions (window -0.2..+0.3 s) | motor 10 | 33 | 0.675 [0.667-0.683] | 0.639 | 0.278 | 0.257 |
 | Remove directions (window -0.2..+0.3 s) | motor 10 | 34 | 0.695 [0.687-0.701] | 0.652 | 0.258 | 0.258 |
 | Remove directions (window -0.2..+0.3 s) | motor 20 | 33 | 0.706 [0.699-0.712] | 0.657 | 0.245 | 0.224 |
+| Remove directions (window -0.2..+0.3 s) | motor 20 | 34 | 0.718 [0.712-0.724] | 0.667 | 0.234 | 0.234 |
 | Remove directions (pre-press window -0.5..0 s) | none removed | 33 | 0.507 [0.497-0.517] | 0.460 | 0.476 | 0.340 |
+| Remove directions (pre-press window -0.5..0 s) | none removed | 34 | 0.554 [0.546-0.564] | 0.510 | 0.427 | 0.326 |
 | Remove directions (pre-press window -0.5..0 s) | random 10 | 33 | 0.539 [0.527-0.549] | 0.498 | 0.443 | 0.336 |
+| Remove directions (pre-press window -0.5..0 s) | random 10 | 34 | 0.559 [0.548-0.569] | 0.530 | 0.420 | 0.334 |
 | Remove directions (pre-press window -0.5..0 s) | motor 10 | 33 | 0.731 [0.725-0.738] | 0.670 | 0.214 | 0.210 |
+| Remove directions (pre-press window -0.5..0 s) | motor 10 | 34 | 0.720 [0.714-0.727] | 0.666 | 0.225 | 0.220 |
 | Keep only directions (window -0.2..+0.3 s) | all kept | 33 | 0.418 [0.407-0.428] | 0.366 | 0.574 | 0.401 |
 | Keep only directions (window -0.2..+0.3 s) | all kept | 34 | 0.420 [0.410-0.430] | 0.376 | 0.573 | 0.397 |
 | Keep only directions (window -0.2..+0.3 s) | motor 10 only | 33 | 0.450 [0.438-0.461] | 0.404 | 0.540 | 0.374 |

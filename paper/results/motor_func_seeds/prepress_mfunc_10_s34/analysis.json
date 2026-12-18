@@ -1,0 +1,92 @@
+{
+ "n_sentences": 521,
+ "top1_acc": 0.22529288074496845,
+ "top5_acc": 0.6170521678181636,
+ "hand_error_rate": 0.3923044157319324,
+ "within_hand_acc": 0.37792056074766356,
+ "neighbour_error_frac": 0.2197954105612386,
+ "neighbour_error_chance": 0.19384615384615383,
+ "n_keystrokes": 19974,
+ "cer_prior_constant": [
+  0.8711878569238064,
+  0.8696232570239208,
+  0.8728478611290833
+ ],
+ "cer_shuffled_sentence": [
+  0.7154029512328232,
+  0.6995128923724295,
+  0.7310563222704001
+ ],
+ "cer_greedy": [
+  0.7203145331544414,
+  0.7142230349052101,
+  0.7266417149984166
+ ],
+ "lm_corpus_chars": 30005399,
+ "lm_corpus_lines_dropped_leakage": 0,
+ "cer_by_weight": {
+  "0.0": 0.7203145331544414,
+  "0.25": 0.6670597830475313,
+  "0.5": 0.6660346806096332,
+  "0.75": 0.670380981471223,
+  "1.0": 0.6717991564107,
+  "1.5": 0.676868318816413,
+  "2.0": 0.6826665723468779
+ },
+ "lm_weight_chosen": [
+  0.5,
+  0.5
+ ],
+ "cer_lm_crossfit": [
+  0.6660346806096332,
+  0.6587281158165588,
+  0.6731433115302445
+ ],
+ "cer_lm_only_control": [
+  0.8302262639483357,
+  0.8262450338729844,
+  0.834220748160589
+ ],
+ "examples": [
+  {
+   "typed": "stigacion recoge los conocimientoa",
+   "greedy": "lascoaaaiiio  aaiiiea     r cdddds",
+   "lm": "las condicion es la en el reciados"
+  },
+  {
+   "typed": "worias reducen los numeros",
+   "greedy": "ll  ca  iircc      eeciios",
+   "lm": "las calcifican el sencillo"
+  },
+  {
+   "typed": "les contienen la opcion",
+   "greedy": "las  oless  aaaaiiiaass",
+   "lm": "las colisis clasico en "
+  },
+  {
+   "typed": "dido merece las atenciones",
+   "greedy": "lls oooiicaoaa   eeeciieos",
+   "lm": "las iniciado a la leccion "
+  },
+  {
+   "typed": "la fuerza atrae el electron primero",
+   "greedy": "las eeeci ade  on   a   neo  iiides",
+   "lm": "las islas dos con el sector e indes"
+  },
+  {
+   "typed": "los niaos mayores acaba la escuela",
+   "greedy": "las poopiiiiii a ce    ss r riiioo",
+   "lm": "las propiaciones de la se reedicio"
+  },
+  {
+   "typed": "las estadisticas robsutas siguen la distribucion",
+   "greedy": "las entradicic ss  a  ee  as eee la   errrmiaaos",
+   "lm": "las entracion de las area la senala sierra caden"
+  },
+  {
+   "typed": "la investigacion real recoge los conocimientos",
+   "greedy": "las ceerriios   effoarreniia  a    snnlauianes",
+   "lm": "los everencia de polar encino a las relaciares"
+  }
+ ]
+}

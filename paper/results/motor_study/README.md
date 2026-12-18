@@ -42,10 +42,10 @@ Chance is the CER of predictions shuffled across sentences (0.715).
 | Baseline, all data | 0.418 | 0.420 |
 | Remove 10 random directions | 0.485 | 0.464 |
 | **Remove 10 motor patterns** | **0.675** | **0.695** |
-| Remove 20 motor patterns | 0.706 | |
-| Pre-press window (-0.5 to 0 s), baseline | 0.507 | |
-| Pre-press, remove 10 random | 0.539 | |
-| **Pre-press, remove 10 motor** | **0.731** | |
+| Remove 20 motor patterns | 0.706 | 0.718 |
+| Pre-press window (-0.5 to 0 s), baseline | 0.507 | 0.554 |
+| Pre-press, remove 10 random | 0.539 | 0.559 |
+| **Pre-press, remove 10 motor** | **0.731** | **0.720** |
 | **Keep only 10 motor patterns** | **0.450** | **0.450** |
 | Keep only 10 random directions | 0.766 | 0.766 |
 | Keep only 5 motor patterns | 0.460 | |
@@ -56,8 +56,10 @@ Chance is the CER of predictions shuffled across sentences (0.715).
    patterns removed, decoding is at chance. The non-overlapping CIs and the two
    seeds agree.
 2. **Not just the post-press feedback.** Using only the 500 ms *before* each press,
-   removing the motor patterns puts decoding at chance (0.731), while random
-   removal costs +0.03. What can be decoded before the press is motor preparation.
+   removing the motor patterns puts decoding at chance (0.731 / 0.720), while random
+   removal costs +0.03 / +0.005. The pre-press baseline varies more between seeds
+   (0.507 / 0.554) than the full-window one, but in each seed the motor patterns cost
+   +0.17 to +0.22 and random directions almost nothing. What can be decoded before the press is motor preparation.
 3. **Sufficient.** A decoder that sees *only* the 10 motor patterns reaches 0.450.
    That is about 90% of the baseline's gain over chance: (0.715 - 0.450) /
    (0.715 - 0.419). Ten random directions decode nothing (0.766, worse than chance). Both numbers repeat exactly with seed 34.
@@ -104,8 +106,9 @@ rather than from linguistic information in the MEG.
   removal, but that would only make the non-motor bound looser, not tighter.
 - **The subspace is fit on training sentences and supervised by key identity.**
   Test sentences never enter it.
-- **Some runs have one seed:** `mfunc_20` and the pre-press runs. The random directions are fixed per recording, so
-  seeds vary only the network.
+- **Seeds.** Every network-level result has two training seeds. Only the
+  keep-5 and keep-3 runs have one. The random directions are fixed per
+  recording, so seeds vary only the network.
 - **Edge transients.** The first and last ~40 s of each recording carry high-pass
   edge transients in the cache (from large DC offsets). This affects all
   conditions equally.
