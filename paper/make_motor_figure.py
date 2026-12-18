@@ -34,8 +34,8 @@ PANELS = {
     "Keep only directions\n(window -0.2..+0.3 s)": [
         ("all kept", BASE, ["full/all", "motor_func_seeds/all_s34"]),
         ("motor 10 only", BLUE, ["motor_keep/mkeep_10", "motor_keep/mkeep_10_s34"]),
-        ("motor 5 only", BLUE, ["motor_keep/mkeep_5"]),
-        ("motor 3 only", BLUE, ["motor_keep/mkeep_3"]),
+        ("motor 5 only", BLUE, ["motor_keep/mkeep_5", "motor_keep/mkeep_5_s34"]),
+        ("motor 3 only", BLUE, ["motor_keep/mkeep_3", "motor_keep/mkeep_3_s34"]),
         ("random 10 only", ORANGE, ["motor_keep/rkeep_10", "motor_keep/rkeep_10_s34"]),
     ],
 }
