@@ -110,6 +110,34 @@ Chance is the CER of predictions shuffled across sentences (0.715).
    - A practical motor-based decoder would need a short recalibration per
      session, or head-position correction.
 
+9. **Why cross-day transfer fails, and what recovers it (linear checks).**
+   - *Head position is not the cause.* The head moves 5-20 mm between days
+     (median 8.3 mm, 4.9°; within a day 4.6 mm). Over all pairs, the transfer
+     loss correlates with the shift (Spearman ρ = -0.40). Among cross-day pairs
+     alone it does not (ρ = 0.02, p = 0.85): what matters is the day, not the
+     distance.
+   - *Correcting head position does not help.* The SSS correction maps each
+     recording's fields to the code's head position, moving only the internal
+     (brain) part ([`head_align_check.json`](../localization/head_align_check.json),
+     `source_localization/head_align_check.py`). It *lowers* accuracy by
+     0.017-0.020, and improves only 20-25% of pairs.
+   - *Correcting each channel's scale does help.* The cache normalises every
+     channel by its own interquartile range per recording. Converting the new day's
+     data into the code's units before applying it raises cross-day held-out key
+     accuracy from 0.286 to 0.304, and same-day from 0.346 to 0.365. This needs
+     only unlabelled data from the new day.
+   - *Recalibrating with new labelled keystrokes is slow*
+     ([`calib_budget_check.json`](../localization/calib_budget_check.json),
+     `source_localization/calib_budget_check.py`, 81 recordings):
+
+     | New-day keystrokes | 50 | 100 | 200 | 400 | 800 | all (~1100) |
+     |---|---|---|---|---|---|---|
+     | Code from scratch | 0.213 | 0.232 | 0.260 | 0.287 | 0.321 | 0.349 |
+     | Other day + new keystrokes pooled | 0.287 | 0.287 | 0.297 | 0.309 | | |
+
+     Another day's code alone gives 0.289 (re-estimated, pooled with 0 new
+     keystrokes). Only about 400 new keystrokes match it, and pooling adds +0.02 at 400.
+
 ## Interpretation
 
 Brain2Qwerty v1's character decoding rests almost entirely on a

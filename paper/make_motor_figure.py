@@ -37,6 +37,7 @@ PANELS = {
         ("motor 5 only", BLUE, ["motor_keep/mkeep_5", "motor_keep/mkeep_5_s34"]),
         ("motor 3 only", BLUE, ["motor_keep/mkeep_3", "motor_keep/mkeep_3_s34"]),
         ("motor 10, other-day code", BLUE, ["motor_keep/xkeep_10", "motor_keep/xkeep_10_s34"]),
+        ("motor 10, other-day code, scale-corrected", BLUE, ["motor_keep/ukeep_10"]),
         ("random 10 only", ORANGE, ["motor_keep/rkeep_10", "motor_keep/rkeep_10_s34"]),
     ],
 }
