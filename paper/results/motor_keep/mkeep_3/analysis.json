@@ -1,0 +1,92 @@
+{
+ "n_sentences": 521,
+ "top1_acc": 0.4959447281465906,
+ "top5_acc": 0.8372884750175228,
+ "hand_error_rate": 0.12493869543894066,
+ "within_hand_acc": 0.5641025641025641,
+ "neighbour_error_frac": 0.3572639225181598,
+ "neighbour_error_chance": 0.19384615384615383,
+ "n_keystrokes": 19974,
+ "cer_prior_constant": [
+  0.8711878569238064,
+  0.8696232570239208,
+  0.8728478611290833
+ ],
+ "cer_shuffled_sentence": [
+  0.7154029512328232,
+  0.6995128923724295,
+  0.7310563222704001
+ ],
+ "cer_greedy": [
+  0.49364832251869445,
+  0.4823405586303958,
+  0.5051713840093128
+ ],
+ "lm_corpus_chars": 30005399,
+ "lm_corpus_lines_dropped_leakage": 0,
+ "cer_by_weight": {
+  "0.0": 0.49364832251869445,
+  "0.25": 0.4591240631410483,
+  "0.5": 0.45011979643845845,
+  "0.75": 0.44781808679381846,
+  "1.0": 0.44854033858990805,
+  "1.5": 0.45526039247904776,
+  "2.0": 0.4597508318722678
+ },
+ "lm_weight_chosen": [
+  0.75,
+  1.0
+ ],
+ "cer_lm_crossfit": [
+  0.44996395875067,
+  0.43725344802000593,
+  0.4627006307281114
+ ],
+ "cer_lm_only_control": [
+  0.8302262639483357,
+  0.8262450338729844,
+  0.834220748160589
+ ],
+ "examples": [
+  {
+   "typed": "stigacion recoge los conocimientoa",
+   "greedy": "atir eesl recirrs la susnsimientos",
+   "lm": "star de lerecidas la sumisionentes"
+  },
+  {
+   "typed": "worias reducen los numeros",
+   "greedy": "el jufa edosaarilas  meroa",
+   "lm": "en las redoctar las caer a"
+  },
+  {
+   "typed": "les contienen la opcion",
+   "greedy": "lasespatmeseuolas lamom",
+   "lm": "las sparre en las lamin"
+  },
+  {
+   "typed": "dido merece las atenciones",
+   "greedy": "el imntrove las atrncasi s",
+   "lm": "el centrada las atencia es"
+  },
+  {
+   "typed": "la fuerza atrae el electron primero",
+   "greedy": "la cners idde ea l eiectr ls contrn",
+   "lm": "la guerra tres a la oeste la contro"
+  },
+  {
+   "typed": "los niaos mayores acaba la escuela",
+   "greedy": "los biloerosmeraaesgan eleserricis",
+   "lm": "los billero para estan el derricos"
+  },
+  {
+   "typed": "las estadisticas robsutas siguen la distribucion",
+   "greedy": "las vnticudeacae culsrdasoonentneoa eb temvimion",
+   "lm": "las antic de caratula dacionen naos en tenaicion"
+  },
+  {
+   "typed": "la investigacion real recoge los conocimientos",
+   "greedy": "lo inerrtes goonda  larecieiala  pponeipneetop",
+   "lm": "la interior coondas laredore los pione mientos"
+  }
+ ]
+}

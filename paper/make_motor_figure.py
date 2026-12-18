@@ -24,12 +24,12 @@ PANELS = {
         ("none removed", BASE, ["full/all", "motor_func_seeds/all_s34"]),
         ("random 10", ORANGE, ["motor_func/rand_10", "motor_func_seeds/rand_10_s34"]),
         ("motor 10", BLUE, ["motor_func/mfunc_10", "motor_func_seeds/mfunc_10_s34"]),
-        ("motor 20", BLUE, ["motor_func/mfunc_20"]),
+        ("motor 20", BLUE, ["motor_func/mfunc_20", "motor_func_seeds/mfunc_20_s34"]),
     ],
     "Remove directions\n(pre-press window -0.5..0 s)": [
-        ("none removed", BASE, ["full/prepress_all"]),
-        ("random 10", ORANGE, ["motor_func/prepress_rand_10"]),
-        ("motor 10", BLUE, ["motor_func/prepress_mfunc_10"]),
+        ("none removed", BASE, ["full/prepress_all", "motor_func_seeds/prepress_all_s34"]),
+        ("random 10", ORANGE, ["motor_func/prepress_rand_10", "motor_func_seeds/prepress_rand_10_s34"]),
+        ("motor 10", BLUE, ["motor_func/prepress_mfunc_10", "motor_func_seeds/prepress_mfunc_10_s34"]),
     ],
     "Keep only directions\n(window -0.2..+0.3 s)": [
         ("all kept", BASE, ["full/all", "motor_func_seeds/all_s34"]),

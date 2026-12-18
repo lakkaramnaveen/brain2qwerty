@@ -48,6 +48,8 @@ Chance is the CER of predictions shuffled across sentences (0.715).
 | **Pre-press, remove 10 motor** | **0.731** | |
 | **Keep only 10 motor patterns** | **0.450** | **0.450** |
 | Keep only 10 random directions | 0.766 | 0.766 |
+| Keep only 5 motor patterns | 0.460 | |
+| Keep only 3 motor patterns | 0.494 | |
 
 1. **Necessary.** Removing 10 motor patterns (3% of about 293 dimensions) costs
    +0.26 to +0.28 CER. Removing 10 random directions costs +0.04 to +0.07. With 20
@@ -59,14 +61,18 @@ Chance is the CER of predictions shuffled across sentences (0.715).
 3. **Sufficient.** A decoder that sees *only* the 10 motor patterns reaches 0.450.
    That is about 90% of the baseline's gain over chance: (0.715 - 0.450) /
    (0.715 - 0.419). Ten random directions decode nothing (0.766, worse than chance). Both numbers repeat exactly with seed 34.
-4. **The keyboard-layout error signature tracks the motor subspace.** Neighbour-key
+4. **A minimal motor code.** Recovery of the baseline's gain over chance is 90% with 10 motor
+   patterns, 86% with 5 (0.460) and 75% with 3 (0.494). The linear check traces the same curve:
+   held-out key accuracy 0.280 / 0.319 / 0.353 / 0.371 for k = 2 / 3 / 5 / 10, against 0.383 for
+   all data. A handful of movement patterns carries most of what the decoder uses.
+5. **The keyboard-layout error signature tracks the motor subspace.** Neighbour-key
    errors (chance 0.19) are 0.40 at baseline and 0.37 with only the motor
    patterns. They fall to 0.21-0.26 once the motor patterns are removed, and to
    0.18 with only random directions.
-5. A linear check agrees (shrinkage LDA, held-out key accuracy, 81 recordings):
+6. A linear check agrees (shrinkage LDA, held-out key accuracy, 81 recordings):
    all data 0.383; motor 10 only 0.371; random 10 only 0.153; majority 0.130.
 
-6. **No separable linguistic signal after motor removal.**
+7. **No separable linguistic signal after motor removal.**
    ([`context_effect.md`](context_effect.md), `python paper/context_effect.py`)
    - The measure: is a key decoded more accurately when a 6-gram character LM
      (training sentences only) finds it predictable from the preceding text?
