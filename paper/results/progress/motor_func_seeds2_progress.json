@@ -593,7 +593,7 @@
  },
  {
   "run": "prepress_rand_10_s34",
-  "epochs_done": 8,
+  "epochs_done": 9,
   "curve": [
    {
     "epoch": 0,
@@ -642,9 +642,15 @@
     "step": 4807,
     "val_CER": 0.6092,
     "val_loss": 2.1335
+   },
+   {
+    "epoch": 8,
+    "step": 5408,
+    "val_CER": 0.6012,
+    "val_loss": 2.1525
    }
   ],
-  "best_val_CER": 0.6092
+  "best_val_CER": 0.6012
  },
  {
   "run": "rand_10_s34",
