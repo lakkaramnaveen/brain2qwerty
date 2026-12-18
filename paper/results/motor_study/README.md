@@ -46,8 +46,8 @@ Chance is the CER of predictions shuffled across sentences (0.715).
 | Pre-press window (-0.5 to 0 s), baseline | 0.507 | |
 | Pre-press, remove 10 random | 0.539 | |
 | **Pre-press, remove 10 motor** | **0.731** | |
-| **Keep only 10 motor patterns** | **0.450** | *pending* |
-| Keep only 10 random directions | 0.766 | *pending* |
+| **Keep only 10 motor patterns** | **0.450** | **0.450** |
+| Keep only 10 random directions | 0.766 | 0.766 |
 
 1. **Necessary.** Removing 10 motor patterns (3% of about 293 dimensions) costs
    +0.26 to +0.28 CER. Removing 10 random directions costs +0.04 to +0.07. With 20
@@ -58,7 +58,7 @@ Chance is the CER of predictions shuffled across sentences (0.715).
    removal costs +0.03. What can be decoded before the press is motor preparation.
 3. **Sufficient.** A decoder that sees *only* the 10 motor patterns reaches 0.450.
    That is about 90% of the baseline's gain over chance: (0.715 - 0.450) /
-   (0.715 - 0.419). Ten random directions decode nothing (0.766, worse than chance).
+   (0.715 - 0.419). Ten random directions decode nothing (0.766, worse than chance). Both numbers repeat exactly with seed 34.
 4. **The keyboard-layout error signature tracks the motor subspace.** Neighbour-key
    errors (chance 0.19) are 0.40 at baseline and 0.37 with only the motor
    patterns. They fall to 0.21-0.26 once the motor patterns are removed, and to
@@ -98,8 +98,7 @@ rather than from linguistic information in the MEG.
   removal, but that would only make the non-motor bound looser, not tighter.
 - **The subspace is fit on training sentences and supervised by key identity.**
   Test sentences never enter it.
-- **Some runs have one seed:** `mfunc_20`, the pre-press runs, and the keep-only
-  runs until seed 34 lands. The random directions are fixed per recording, so
+- **Some runs have one seed:** `mfunc_20` and the pre-press runs. The random directions are fixed per recording, so
   seeds vary only the network.
 - **Edge transients.** The first and last ~40 s of each recording carry high-pass
   edge transients in the cache (from large DC offsets). This affects all
