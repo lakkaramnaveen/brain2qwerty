@@ -107,8 +107,9 @@ Chance is the CER of predictions shuffled across sentences (0.715).
      0.524 [0.513-0.535] against 0.450 with each recording's own code. That is 65%
      instead of 90% of the baseline's gain over chance, matching the linear 69%.
      One seed.
-   - A practical motor-based decoder would need a short recalibration per
-     session, or head-position correction.
+   - A practical motor-based decoder needs per-session adaptation. Section 9
+     shows head-position correction does not provide it; a channel-scale
+     correction partly does.
 
 9. **Why cross-day transfer fails, and what recovers it (linear checks).**
    - *Head position is not the cause.* The head moves 5-20 mm between days
