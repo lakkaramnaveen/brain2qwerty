@@ -296,6 +296,19 @@
   }
  },
  {
+  "run": "mfunc_20_s34",
+  "epochs_done": 1,
+  "curve": [
+   {
+    "epoch": 0,
+    "step": 600,
+    "val_CER": 0.8717,
+    "val_loss": 2.7483
+   }
+  ],
+  "best_val_CER": 0.8717
+ },
+ {
   "run": "prepress_all_s34",
   "epochs_done": 15,
   "curve": [
