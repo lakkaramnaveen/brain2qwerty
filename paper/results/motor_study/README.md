@@ -48,8 +48,8 @@ Chance is the CER of predictions shuffled across sentences (0.715).
 | **Pre-press, remove 10 motor** | **0.731** | **0.720** |
 | **Keep only 10 motor patterns** | **0.450** | **0.450** |
 | Keep only 10 random directions | 0.766 | 0.766 |
-| Keep only 5 motor patterns | 0.460 | |
-| Keep only 3 motor patterns | 0.494 | |
+| Keep only 5 motor patterns | 0.460 | 0.454 |
+| Keep only 3 motor patterns | 0.494 | 0.490 |
 
 1. **Necessary.** Removing 10 motor patterns (3% of about 293 dimensions) costs
    +0.26 to +0.28 CER. Removing 10 random directions costs +0.04 to +0.07. With 20
@@ -64,7 +64,7 @@ Chance is the CER of predictions shuffled across sentences (0.715).
    That is about 90% of the baseline's gain over chance: (0.715 - 0.450) /
    (0.715 - 0.419). Ten random directions decode nothing (0.766, worse than chance). Both numbers repeat exactly with seed 34.
 4. **A minimal motor code.** Recovery of the baseline's gain over chance is 90% with 10 motor
-   patterns, 86% with 5 (0.460) and 75% with 3 (0.494). The linear check traces the same curve:
+   patterns, 86-88% with 5 (0.460 / 0.454) and 75-76% with 3 (0.494 / 0.490), seeds 33 / 34. The linear check traces the same curve:
    held-out key accuracy 0.280 / 0.319 / 0.353 / 0.371 for k = 2 / 3 / 5 / 10, against 0.383 for
    all data. A handful of movement patterns carries most of what the decoder uses.
 5. **The keyboard-layout error signature tracks the motor subspace.** Neighbour-key
@@ -106,8 +106,7 @@ rather than from linguistic information in the MEG.
   removal, but that would only make the non-motor bound looser, not tighter.
 - **The subspace is fit on training sentences and supervised by key identity.**
   Test sentences never enter it.
-- **Seeds.** Every network-level result has two training seeds. Only the
-  keep-5 and keep-3 runs have one. The random directions are fixed per
+- **Seeds.** Every network-level result has two training seeds. The random directions are fixed per
   recording, so seeds vary only the network.
 - **Edge transients.** The first and last ~40 s of each recording carry high-pass
   edge transients in the cache (from large DC offsets). This affects all
