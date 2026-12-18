@@ -1,14 +1,11 @@
 # Run status (auto-written by scripts_mac/guardian.py)
 
-Queue `motor_keep_k`: **running**.
+Queue `motor_func_seeds2`: **running**.
 
 | run | epochs | best val CER | last val CER | test CER (greedy) | test CER (+LM) |
 |---|---|---|---|---|---|
-| mkeep_10 | 15 | 0.461 | 0.461 | 0.450 | 0.404 |
-| mkeep_10_s34 | 15 | 0.469 | 0.470 | 0.450 | 0.405 |
-| mkeep_3 | 15 | 0.509 | 0.509 | 0.493 | - |
-| mkeep_5 | 15 | 0.479 | 0.479 | 0.460 | 0.412 |
-| rkeep_10 | 15 | 0.766 | 0.766 | 0.766 | 0.699 |
-| rkeep_10_s34 | 15 | 0.765 | 0.765 | 0.766 | 0.711 |
+| all_s34 | 15 | 0.437 | 0.437 | 0.420 | 0.376 |
+| mfunc_10_s34 | 15 | 0.700 | 0.702 | 0.695 | 0.652 |
+| rand_10_s34 | 15 | 0.488 | 0.488 | 0.464 | 0.428 |
 
-_Updated 2026-12-18 01:46_
+_Updated 2026-12-18 01:51_
