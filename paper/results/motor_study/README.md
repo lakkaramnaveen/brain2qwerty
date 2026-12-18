@@ -88,6 +88,21 @@ Chance is the CER of predictions shuffled across sentences (0.715).
      is ambiguous. It could be language, or it could be motor fluency: predictable
      characters inside familiar words are typed as smoother, faster movements.
 
+8. **Calibration transfer (linear check).**
+   ([`../localization/transfer_check.json`](../localization/transfer_check.json),
+   `source_localization/transfer_check.py`)
+   - The setup: the keep-only motor operator (k = 10) built on recording A is
+     applied to recording B of the same participant, and a shrinkage-LDA key
+     classifier is trained and tested within B.
+   - Mean held-out key accuracy: B's own code 0.371; **another block, same day:
+     0.369** (paired difference -0.004, median 97% of the above-random accuracy
+     kept); **another day: 0.302** (paired difference -0.067, median 69% kept);
+     B's own random 10 directions 0.153.
+   - The motor code is stable within a session. Across days it partly survives,
+     probably because head position in the MEG helmet changes between visits.
+   - A practical motor-based decoder would need a short recalibration per
+     session, or head-position correction.
+
 ## Interpretation
 
 Brain2Qwerty v1's character decoding rests almost entirely on a

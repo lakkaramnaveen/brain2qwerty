@@ -1,0 +1,326 @@
+{
+ "10_3660_231020_block1": {
+  "source": "10_3660_231023_block1",
+  "kind": "other_session"
+ },
+ "10_3660_231020_block2": {
+  "source": "10_3660_231023_block2",
+  "kind": "other_session"
+ },
+ "10_3660_231023_block1": {
+  "source": "10_3660_231020_block1",
+  "kind": "other_session"
+ },
+ "10_3660_231023_block2": {
+  "source": "10_3660_231020_block2",
+  "kind": "other_session"
+ },
+ "11_11787_231023_block1": {
+  "source": "11_11787_231115_block1",
+  "kind": "other_session"
+ },
+ "11_11787_231023_block2": {
+  "source": "11_11787_231115_block2",
+  "kind": "other_session"
+ },
+ "11_11787_231115_block1": {
+  "source": "11_11787_231023_block1",
+  "kind": "other_session"
+ },
+ "11_11787_231115_block2": {
+  "source": "11_11787_231023_block2",
+  "kind": "other_session"
+ },
+ "12_11937_231026_block1": {
+  "source": "12_11937_231026_block2",
+  "kind": "other_block"
+ },
+ "12_11937_231026_block2": {
+  "source": "12_11937_231026_block1",
+  "kind": "other_block"
+ },
+ "14_9875_231108_block1": {
+  "source": "14_9875_231115_block1",
+  "kind": "other_session"
+ },
+ "14_9875_231108_bolck2": {
+  "source": "14_9875_231115_block2",
+  "kind": "other_session"
+ },
+ "14_9875_231115_block1": {
+  "source": "14_9875_231108_block1",
+  "kind": "other_session"
+ },
+ "14_9875_231115_block2": {
+  "source": "14_9875_231108_bolck2",
+  "kind": "other_session"
+ },
+ "15_9337_231109_block1": {
+  "source": "15_9337_231117_block1",
+  "kind": "other_session"
+ },
+ "15_9337_231109_block2": {
+  "source": "15_9337_231117_block2",
+  "kind": "other_session"
+ },
+ "15_9337_231117_block1": {
+  "source": "15_9337_231109_block1",
+  "kind": "other_session"
+ },
+ "15_9337_231117_block2": {
+  "source": "15_9337_231109_block2",
+  "kind": "other_session"
+ },
+ "16_11878_231110_block1": {
+  "source": "16_11878_231110_block2",
+  "kind": "other_block"
+ },
+ "16_11878_231110_block2": {
+  "source": "16_11878_231110_block1",
+  "kind": "other_block"
+ },
+ "17_11721_231113_block1": {
+  "source": "17_11721_231115_block1",
+  "kind": "other_session"
+ },
+ "17_11721_231113_block2": {
+  "source": "17_11721_231115_block2",
+  "kind": "other_session"
+ },
+ "17_11721_231115_block1": {
+  "source": "17_11721_231113_block1",
+  "kind": "other_session"
+ },
+ "17_11721_231115_block2": {
+  "source": "17_11721_231113_block2",
+  "kind": "other_session"
+ },
+ "18_9228_231116_block1_1": {
+  "source": "18_9228_231121_block1",
+  "kind": "other_session"
+ },
+ "18_9228_231116_block2": {
+  "source": "18_9228_231121_block2",
+  "kind": "other_session"
+ },
+ "18_9228_231121_block1": {
+  "source": "18_9228_231116_block1_1",
+  "kind": "other_session"
+ },
+ "18_9228_231121_block2": {
+  "source": "18_9228_231116_block2",
+  "kind": "other_session"
+ },
+ "19_9696_231120_block1": {
+  "source": "19_9696_231127_block1",
+  "kind": "other_session"
+ },
+ "19_9696_231120_block2": {
+  "source": "19_9696_231127_block2",
+  "kind": "other_session"
+ },
+ "19_9696_231127_block1": {
+  "source": "19_9696_231120_block1",
+  "kind": "other_session"
+ },
+ "19_9696_231127_block2": {
+  "source": "19_9696_231120_block2",
+  "kind": "other_session"
+ },
+ "01_9228_220404_Block1": {
+  "source": "01_9228_220411_d2_block1",
+  "kind": "other_session"
+ },
+ "01_9228_220404_Block3": {
+  "source": "01_9228_220411_d2_block1",
+  "kind": "other_session"
+ },
+ "01_9228_220411_d2_block1": {
+  "source": "01_9228_220404_Block1",
+  "kind": "other_session"
+ },
+ "01_9228_220411_s2_block2": {
+  "source": "01_9228_220404_Block1",
+  "kind": "other_session"
+ },
+ "20_11966_231122_block1": {
+  "source": "20_11966_231129_block1",
+  "kind": "other_session"
+ },
+ "20_11966_231122_block2_1": {
+  "source": "20_11966_231129_block2",
+  "kind": "other_session"
+ },
+ "20_11966_231129_block1": {
+  "source": "20_11966_231122_block1",
+  "kind": "other_session"
+ },
+ "20_11966_231129_block2": {
+  "source": "20_11966_231122_block2_1",
+  "kind": "other_session"
+ },
+ "21_3660_231204_block1": {
+  "source": "21_3660_231213_block1",
+  "kind": "other_session"
+ },
+ "21_3660_231204_block2_2": {
+  "source": "21_3660_231213_block1",
+  "kind": "other_session"
+ },
+ "21_3660_231213_block1": {
+  "source": "21_3660_231204_block1",
+  "kind": "other_session"
+ },
+ "22_9788_231214_block1": {
+  "source": "22_9788_231222_Block1",
+  "kind": "other_session"
+ },
+ "22_9788_231214_block2": {
+  "source": "22_9788_231222_Block2",
+  "kind": "other_session"
+ },
+ "22_9788_231222_Block1": {
+  "source": "22_9788_231214_block1",
+  "kind": "other_session"
+ },
+ "22_9788_231222_Block2": {
+  "source": "22_9788_231214_block2",
+  "kind": "other_session"
+ },
+ "24_7010_240528_block1": {
+  "source": "24_7010_240531_block1",
+  "kind": "other_session"
+ },
+ "24_7010_240528_block2": {
+  "source": "24_7010_240531_block2",
+  "kind": "other_session"
+ },
+ "24_7010_240531_block1": {
+  "source": "24_7010_240528_block1",
+  "kind": "other_session"
+ },
+ "24_7010_240531_block2": {
+  "source": "24_7010_240528_block2",
+  "kind": "other_session"
+ },
+ "25_12032_240529_block1": {
+  "source": "25_12032_240530_block1",
+  "kind": "other_session"
+ },
+ "25_12032_240529_block2": {
+  "source": "25_12032_240530_block2",
+  "kind": "other_session"
+ },
+ "25_12032_240530_block1": {
+  "source": "25_12032_240529_block1",
+  "kind": "other_session"
+ },
+ "25_12032_240530_block2": {
+  "source": "25_12032_240529_block2",
+  "kind": "other_session"
+ },
+ "02_2810_220412_block1": {
+  "source": "02_2810_220413_block1",
+  "kind": "other_session"
+ },
+ "02_2810_220412_block2": {
+  "source": "02_2810_220413_block2",
+  "kind": "other_session"
+ },
+ "02_2810_220413_block1": {
+  "source": "02_2810_220412_block1",
+  "kind": "other_session"
+ },
+ "02_2810_220413_block2": {
+  "source": "02_2810_220412_block2",
+  "kind": "other_session"
+ },
+ "03_11123_230313_block1": {
+  "source": "03_11123_230327_03_11123_block2",
+  "kind": "other_session"
+ },
+ "03_11123_230313_block2": {
+  "source": "03_11123_230327_03_11123_block2",
+  "kind": "other_session"
+ },
+ "03_11123_230327_03_11123_block2": {
+  "source": "03_11123_230313_block2",
+  "kind": "other_session"
+ },
+ "04_9876_230403_Block1": {
+  "source": "04_9876_230404_block1",
+  "kind": "other_session"
+ },
+ "04_9876_230403_block2": {
+  "source": "04_9876_230404_block2",
+  "kind": "other_session"
+ },
+ "04_9876_230404_block1": {
+  "source": "04_9876_230403_Block1",
+  "kind": "other_session"
+ },
+ "04_9876_230404_block2": {
+  "source": "04_9876_230403_block2",
+  "kind": "other_session"
+ },
+ "05_3660_230405_block1": {
+  "source": "05_3660_230419_block2",
+  "kind": "other_session"
+ },
+ "05_3660_230419_block2": {
+  "source": "05_3660_230405_block1",
+  "kind": "other_session"
+ },
+ "06_10216_230425_block1": {
+  "source": "06_10216_230502_block1",
+  "kind": "other_session"
+ },
+ "06_10216_230425_block2": {
+  "source": "06_10216_230502_block1",
+  "kind": "other_session"
+ },
+ "06_10216_230502_block1": {
+  "source": "06_10216_230425_block1",
+  "kind": "other_session"
+ },
+ "07_10038_230426_block1": {
+  "source": "07_10038_230503_block1",
+  "kind": "other_session"
+ },
+ "07_10038_230426_block2": {
+  "source": "07_10038_230503_block2",
+  "kind": "other_session"
+ },
+ "07_10038_230503_block1": {
+  "source": "07_10038_230426_block1",
+  "kind": "other_session"
+ },
+ "07_10038_230503_block2": {
+  "source": "07_10038_230426_block2",
+  "kind": "other_session"
+ },
+ "08_11374_230508_block1": {
+  "source": "8_11374_231023_block1",
+  "kind": "other_session"
+ },
+ "08_11374_230508_block2": {
+  "source": "8_11374_231023_block1",
+  "kind": "other_session"
+ },
+ "8_11374_231023_block1": {
+  "source": "08_11374_230508_block1",
+  "kind": "other_session"
+ },
+ "09_11482_230510_block1": {
+  "source": "09_11482_230512_block2",
+  "kind": "other_session"
+ },
+ "09_11482_230510_block2": {
+  "source": "09_11482_230512_block2",
+  "kind": "other_session"
+ },
+ "09_11482_230512_block2": {
+  "source": "09_11482_230510_block2",
+  "kind": "other_session"
+ }
+}
