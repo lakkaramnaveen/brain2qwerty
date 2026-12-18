@@ -593,7 +593,7 @@
  },
  {
   "run": "mkeep_5_s34",
-  "epochs_done": 4,
+  "epochs_done": 5,
   "curve": [
    {
     "epoch": 0,
@@ -618,9 +618,15 @@
     "step": 2403,
     "val_CER": 0.5896,
     "val_loss": 2.0035
+   },
+   {
+    "epoch": 4,
+    "step": 3004,
+    "val_CER": 0.5677,
+    "val_loss": 1.979
    }
   ],
-  "best_val_CER": 0.5896
+  "best_val_CER": 0.5677
  },
  {
   "run": "rkeep_10",
