@@ -66,6 +66,20 @@ Chance is the CER of predictions shuffled across sentences (0.715).
 5. A linear check agrees (shrinkage LDA, held-out key accuracy, 81 recordings):
    all data 0.383; motor 10 only 0.371; random 10 only 0.153; majority 0.130.
 
+6. **No separable linguistic signal after motor removal.**
+   ([`context_effect.md`](context_effect.md), `python paper/context_effect.py`)
+   - The measure: is a key decoded more accurately when a 6-gram character LM
+     (training sentences only) finds it predictable from the preceding text?
+     Each character is compared only with itself, so letter frequency can't drive it.
+   - The "keep random 10 only" model has no usable brain signal. It still shows
+     +5.1 pp [3.8, 6.0], which is the network's own sentence-level text prior.
+   - After motor removal the effect is +6.2 to +7.2 pp, and +4.1 pp in the
+     pre-press window. That is at or barely above the prior, so any residual
+     linguistic information is small.
+   - The baseline (+14 pp) and the motor-only model (+12 pp) show more. This
+     is ambiguous. It could be language, or it could be motor fluency: predictable
+     characters inside familiar words are typed as smoother, faster movements.
+
 ## Interpretation
 
 Brain2Qwerty v1's character decoding rests almost entirely on a
