@@ -1,6 +1,6 @@
 # Run status (auto-written by scripts_mac/guardian.py)
 
-Queue `motor_xsess`: **done**.
+Queue `motor_xsess_s34`: **running**.
 
 | run | epochs | best val CER | last val CER | test CER (greedy) | test CER (+LM) |
 |---|---|---|---|---|---|
@@ -14,4 +14,4 @@ Queue `motor_xsess`: **done**.
 | rkeep_10_s34 | 15 | 0.765 | 0.765 | 0.766 | 0.711 |
 | xkeep_10 | 15 | 0.548 | 0.548 | 0.524 | 0.484 |
 
-_Updated 2026-12-18 15:58_
+_Updated 2026-12-18 16:38_
