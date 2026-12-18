@@ -1,0 +1,92 @@
+{
+ "n_sentences": 521,
+ "top1_acc": 0.41799339140883146,
+ "top5_acc": 0.7968358866526485,
+ "hand_error_rate": 0.17846523692035174,
+ "within_hand_acc": 0.5033112582781457,
+ "neighbour_error_frac": 0.32553122640491855,
+ "neighbour_error_chance": 0.19384615384615383,
+ "n_keystrokes": 19974,
+ "cer_prior_constant": [
+  0.8711878569238064,
+  0.8696232570239208,
+  0.8728478611290833
+ ],
+ "cer_shuffled_sentence": [
+  0.7154029512328232,
+  0.6995128923724295,
+  0.7310563222704001
+ ],
+ "cer_greedy": [
+  0.5605092621187624,
+  0.5508800014399837,
+  0.569661868784833
+ ],
+ "lm_corpus_chars": 30005399,
+ "lm_corpus_lines_dropped_leakage": 0,
+ "cer_by_weight": {
+  "0.0": 0.5605092621187624,
+  "0.25": 0.5337799685246097,
+  "0.5": 0.5351297719461375,
+  "0.75": 0.5387414156021969,
+  "1.0": 0.5398105158662168,
+  "1.5": 0.552732925422681,
+  "2.0": 0.564205977070268
+ },
+ "lm_weight_chosen": [
+  0.25,
+  0.5
+ ],
+ "cer_lm_crossfit": [
+  0.5358607328417276,
+  0.5253743614412028,
+  0.5463339257988084
+ ],
+ "cer_lm_only_control": [
+  0.8302262639483357,
+  0.8262450338729844,
+  0.834220748160589
+ ],
+ "examples": [
+  {
+   "typed": "stigacion recoge los conocimientoa",
+   "greedy": "cl dasnoodracita positll carrridas",
+   "lm": "el casado recita positel cerrandos"
+  },
+  {
+   "typed": "worias reducen los numeros",
+   "greedy": "el las  exuden aas enndaos",
+   "lm": "el las deciden las en caos"
+  },
+  {
+   "typed": "les contienen la opcion",
+   "greedy": "las condiccaells aatimn",
+   "lm": "las condicia las antima"
+  },
+  {
+   "typed": "dido merece las atenciones",
+   "greedy": "las enermte las beeicinnes",
+   "lm": "las entende las creaciones"
+  },
+  {
+   "typed": "la fuerza atrae el electron primero",
+   "greedy": "la cnferii tecsnen eledt na pvanera",
+   "lm": "la enferio decenan el de la peanera"
+  },
+  {
+   "typed": "los niaos mayores acaba la escuela",
+   "greedy": "las eeapcaccinda nlas ssrsacconaas",
+   "lm": "las erroca conde la sacarnaciondas"
+  },
+  {
+   "typed": "las estadisticas robsutas siguen la distribucion",
+   "greedy": "las ante iafitisnculs cnsacntanacia velas dasnas",
+   "lm": "las ante maritiendens en cantana la velas dacias"
+  },
+  {
+   "typed": "la investigacion real recoge los conocimientos",
+   "greedy": "la pegerrnvaa osstdasoencida las dena llcraaas",
+   "lm": "la legerencia la tasa incide las dela llaradas"
+  }
+ ]
+}

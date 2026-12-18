@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>com.brain2qwerty.minikeepalive</string>
+<key>ProgramArguments</key><array>
+<string>/usr/bin/ssh</string><string>-o</string><string>BatchMode=yes</string>
+<string>-o</string><string>ServerAliveInterval=60</string><string>-o</string><string>ServerAliveCountMax=3</string>
+<string>naveenkumarlakkaram@Naveens-Mac-mini.local</string><string>exec caffeinate -i -s</string></array>
+<key>KeepAlive</key><true/>
+<key>ThrottleInterval</key><integer>300</integer>
+<key>StandardErrorPath</key><string>/Users/Apple/brain2qwerty_data/mini_keepalive.log</string>
+</dict></plist>

@@ -1,0 +1,92 @@
+{
+ "n_sentences": 521,
+ "top1_acc": 0.4306598578151597,
+ "top5_acc": 0.8013918093521578,
+ "hand_error_rate": 0.1608452454940957,
+ "within_hand_acc": 0.5073322470745075,
+ "neighbour_error_frac": 0.33744588744588744,
+ "neighbour_error_chance": 0.19384615384615383,
+ "n_keystrokes": 19974,
+ "cer_prior_constant": [
+  0.8711878569238064,
+  0.8696232570239208,
+  0.8728478611290833
+ ],
+ "cer_shuffled_sentence": [
+  0.7154029512328232,
+  0.6995128923724295,
+  0.7310563222704001
+ ],
+ "cer_greedy": [
+  0.5463232069706908,
+  0.5361069343594747,
+  0.556413799342473
+ ],
+ "lm_corpus_chars": 30005399,
+ "lm_corpus_lines_dropped_leakage": 0,
+ "cer_by_weight": {
+  "0.0": 0.5463232069706908,
+  "0.25": 0.5221619563516423,
+  "0.5": 0.5129730415302068,
+  "0.75": 0.5119066572497886,
+  "1.0": 0.5153131368550242,
+  "1.5": 0.5231647688720598,
+  "2.0": 0.5290439434882902
+ },
+ "lm_weight_chosen": [
+  0.5,
+  0.75
+ ],
+ "cer_lm_crossfit": [
+  0.5130721664155904,
+  0.5011601369918521,
+  0.5239045314238397
+ ],
+ "cer_lm_only_control": [
+  0.8302262639483357,
+  0.8262450338729844,
+  0.834220748160589
+ ],
+ "examples": [
+  {
+   "typed": "stigacion recoge los conocimientoa",
+   "greedy": "el caapol re le  to isiana lecmaso",
+   "lm": "el caballereales posiciona la masa"
+  },
+  {
+   "typed": "worias reducen los numeros",
+   "greedy": "el jegaraooecia lsasuleras",
+   "lm": "el legaciones a la superad"
+  },
+  {
+   "typed": "les contienen la opcion",
+   "greedy": " es cinncs  eeoecaoaane",
+   "lm": "las ciencia a las calle"
+  },
+  {
+   "typed": "dido merece las atenciones",
+   "greedy": "asn laa ade las civisioees",
+   "lm": "con las are las divisiones"
+  },
+  {
+   "typed": "la fuerza atrae el electron primero",
+   "greedy": "la  nfeamiddesecetacn l   s peaiirn",
+   "lm": "la enfermedad se real a los perdien"
+  },
+  {
+   "typed": "los niaos mayores acaba la escuela",
+   "greedy": "las inlls nipaa la aaisioncs ce la",
+   "lm": "las bolos linea la canciones de la"
+  },
+  {
+   "typed": "las estadisticas robsutas siguen la distribucion",
+   "greedy": "las aoeiasasssiete la ean pican las aiegeiciddes",
+   "lm": "las ciencias siete la san pican las en gracidade"
+  },
+  {
+   "typed": "la investigacion real recoge los conocimientos",
+   "greedy": "laseifeseodesdel renlas d eeecia dinisilieddos",
+   "lm": "la diferende del de las de radia divisioneados"
+  }
+ ]
+}

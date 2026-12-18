@@ -1,0 +1,92 @@
+{
+ "n_sentences": 521,
+ "top1_acc": 0.44257534795233805,
+ "top5_acc": 0.8055972764593973,
+ "hand_error_rate": 0.17599899787047477,
+ "within_hand_acc": 0.5357251444207966,
+ "neighbour_error_frac": 0.3358376317559991,
+ "neighbour_error_chance": 0.19384615384615383,
+ "n_keystrokes": 19974,
+ "cer_prior_constant": [
+  0.8711878569238064,
+  0.8696232570239208,
+  0.8728478611290833
+ ],
+ "cer_shuffled_sentence": [
+  0.7154029512328232,
+  0.6995128923724295,
+  0.7310563222704001
+ ],
+ "cer_greedy": [
+  0.538974763776612,
+  0.527425564295251,
+  0.5491802820351016
+ ],
+ "lm_corpus_chars": 30005399,
+ "lm_corpus_lines_dropped_leakage": 0,
+ "cer_by_weight": {
+  "0.0": 0.538974763776612,
+  "0.25": 0.5018439840686834,
+  "0.5": 0.4978851368936774,
+  "0.75": 0.49821430314384896,
+  "1.0": 0.5013186126138127,
+  "1.5": 0.5057764784708908,
+  "2.0": 0.5132613104185189
+ },
+ "lm_weight_chosen": [
+  0.5,
+  0.75
+ ],
+ "cer_lm_crossfit": [
+  0.4984708191109166,
+  0.48622710184811274,
+  0.5106380974015841
+ ],
+ "cer_lm_only_control": [
+  0.8302262639483357,
+  0.8262450338729844,
+  0.834220748160589
+ ],
+ "examples": [
+  {
+   "typed": "stigacion recoge los conocimientoa",
+   "greedy": "la  eelo  de la  aosic loc sscndao",
+   "lm": "la real a de las posicilos sociado"
+  },
+  {
+   "typed": "worias reducen los numeros",
+   "greedy": " telas ficicin a sasrtcals",
+   "lm": "atenas deciden a las real "
+  },
+  {
+   "typed": "les contienen la opcion",
+   "greedy": "las ciltas ec aaevcccll",
+   "lm": "las cintas es la licial"
+  },
+  {
+   "typed": "dido merece las atenciones",
+   "greedy": "e dos fraue las stroviaaas",
+   "lm": "a los trace las atraviatos"
+  },
+  {
+   "typed": "la fuerza atrae el electron primero",
+   "greedy": "la rifeca aae llel alecrrvn lrledas",
+   "lm": "la rovesa dar llena lectronel ondas"
+  },
+  {
+   "typed": "los niaos mayores acaba la escuela",
+   "greedy": "los eofos cimnra las  iees alaicos",
+   "lm": "los colos cimita las preescalandos"
+  },
+  {
+   "typed": "las estadisticas robsutas siguen la distribucion",
+   "greedy": "los eor fuvtic b  l  reea mmdidn la lnbreocicinn",
+   "lm": "los entomobricaba la rees mod de la libre accion"
+  },
+  {
+   "typed": "la investigacion real recoge los conocimientos",
+   "greedy": "la jogeerndsdma ddgll resici nos de nalslaatos",
+   "lm": "la jugarrido mas de los siciones de naos datos"
+  }
+ ]
+}

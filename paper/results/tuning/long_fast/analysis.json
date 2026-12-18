@@ -1,0 +1,92 @@
+{
+ "n_sentences": 521,
+ "top1_acc": 0.5865625312906779,
+ "top5_acc": 0.8712326023830981,
+ "hand_error_rate": 0.08916125931266522,
+ "within_hand_acc": 0.6323878627968338,
+ "neighbour_error_frac": 0.3799064758395919,
+ "neighbour_error_chance": 0.19384615384615383,
+ "n_keystrokes": 19974,
+ "cer_prior_constant": [
+  0.8711878569238064,
+  0.8696232570239208,
+  0.8728478611290833
+ ],
+ "cer_shuffled_sentence": [
+  0.7154029512328232,
+  0.6995128923724295,
+  0.7310563222704001
+ ],
+ "cer_greedy": [
+  0.4057415123766749,
+  0.39557335869060195,
+  0.4154849020274089
+ ],
+ "lm_corpus_chars": 30005399,
+ "lm_corpus_lines_dropped_leakage": 0,
+ "cer_by_weight": {
+  "0.0": 0.4057415123766749,
+  "0.25": 0.3849434094169075,
+  "0.5": 0.37521588287074215,
+  "0.75": 0.3698234897184827,
+  "1.0": 0.3674417939621197,
+  "1.5": 0.3638949939697255,
+  "2.0": 0.36668410715356187
+ },
+ "lm_weight_chosen": [
+  1.5,
+  1.5
+ ],
+ "cer_lm_crossfit": [
+  0.3638949939697255,
+  0.3520213266510028,
+  0.3757056417256476
+ ],
+ "cer_lm_only_control": [
+  0.8302262639483357,
+  0.8262450338729844,
+  0.834220748160589
+ ],
+ "examples": [
+  {
+   "typed": "stigacion recoge los conocimientoa",
+   "greedy": "cricas  n revorr los conoc n@eleos",
+   "lm": "eticas en revoca los con con el as"
+  },
+  {
+   "typed": "worias reducen los numeros",
+   "greedy": "dl lds redicel las liberas",
+   "lm": "el le predicen las liberas"
+  },
+  {
+   "typed": "les contienen la opcion",
+   "greedy": "las contessae la tlveas",
+   "lm": "las contes de la boveda"
+  },
+  {
+   "typed": "dido merece las atenciones",
+   "greedy": "aas enernoe las ctriciatas",
+   "lm": "las entende las atriciones"
+  },
+  {
+   "typed": "la fuerza atrae el electron primero",
+   "greedy": "la eivrse dadaenel ciestrjadicinera",
+   "lm": "la diversidad en l en seria o iberi"
+  },
+  {
+   "typed": "los niaos mayores acaba la escuela",
+   "greedy": "los peaoeeouparas aea cela vecivls",
+   "lm": "los pesos superas las a la escuela"
+  },
+  {
+   "typed": "las estadisticas robsutas siguen la distribucion",
+   "greedy": "las anenaidsnces ruoa casnmifoan la sibtancisaan",
+   "lm": "las agencias cesarios casimision la distanciana "
+  },
+  {
+   "typed": "la investigacion real recoge los conocimientos",
+   "greedy": "la jnveered cios eesaaredice las delocilidnros",
+   "lm": "la invertenecian se acredice las celos lideres"
+  }
+ ]
+}

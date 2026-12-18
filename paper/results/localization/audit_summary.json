@@ -1,0 +1,454 @@
+{
+ "n_recordings": 78,
+ "failures": {
+  "fiducials_only": 10
+ },
+ "coreg": {
+  "fiducials_only": {
+   "mean_mm": {
+    "median": 7.084275328706152,
+    "p10": 4.910382551785318,
+    "p90": 10.253256930274105,
+    "n": 78
+   },
+   "scale": {
+    "median": 1.0,
+    "p10": 1.0,
+    "p90": 1.0,
+    "n": 78
+   }
+  },
+  "headshape_scaled": {
+   "mean_mm": {
+    "median": 1.89116372303562,
+    "p10": 1.718401371585958,
+    "p90": 2.2075457855601077,
+    "n": 78
+   },
+   "scale": {
+    "median": 0.965022672291804,
+    "p10": 0.9326289501736064,
+    "p90": 1.0200041618100755,
+    "n": 78
+   }
+  }
+ },
+ "results": {
+  "headshape_scaled/empirical_60s": {
+   "subtract/motor_retained": {
+    "median": 0.34585,
+    "p10": 0.25709000000000004,
+    "p90": 0.57545,
+    "n": 78
+   },
+   "subtract/non_motor_retained": {
+    "median": 0.85375,
+    "p10": 0.67973,
+    "p90": 0.9130299999999999,
+    "n": 78
+   },
+   "subtract_after_linear_undo/motor_retained": {
+    "median": 1.0,
+    "p10": 0.0,
+    "p90": 1.00124,
+    "n": 78
+   },
+   "subtract_after_linear_undo/non_motor_retained": {
+    "median": 0.85375,
+    "p10": 0.67973,
+    "p90": 0.9130299999999999,
+    "n": 78
+   },
+   "no_motor_sensors/motor_retained": {
+    "median": 0.33945000000000003,
+    "p10": 0.0,
+    "p90": 0.66182,
+    "n": 78
+   },
+   "no_motor_sensors/non_motor_retained": {
+    "median": 0.6147,
+    "p10": 0.0,
+    "p90": 0.86744,
+    "n": 78
+   },
+   "project_10/motor_retained": {
+    "median": 0.0786,
+    "p10": 0.0,
+    "p90": 0.26875999999999994,
+    "n": 78
+   },
+   "project_10/non_motor_retained": {
+    "median": 0.2977,
+    "p10": 0.0,
+    "p90": 0.83985,
+    "n": 78
+   },
+   "project_20/motor_retained": {
+    "median": 0.020499999999999997,
+    "p10": 0.0,
+    "p90": 0.07604999999999999,
+    "n": 78
+   },
+   "project_20/non_motor_retained": {
+    "median": 0.25365,
+    "p10": 0.0,
+    "p90": 0.6909,
+    "n": 78
+   },
+   "project_40/motor_retained": {
+    "median": 0.00135,
+    "p10": 0.0,
+    "p90": 0.006279999999999998,
+    "n": 78
+   },
+   "project_40/non_motor_retained": {
+    "median": 0.16225,
+    "p10": 0.0,
+    "p90": 0.47698999999999997,
+    "n": 78
+   },
+   "control_project_20/motor_retained": {
+    "median": 0.3286,
+    "p10": 0.0,
+    "p90": 0.90617,
+    "n": 78
+   },
+   "control_project_20/non_motor_retained": {
+    "median": 0.1621,
+    "p10": 0.0,
+    "p90": 0.46798,
+    "n": 78
+   },
+   "control_project_40/motor_retained": {
+    "median": 0.24125,
+    "p10": 0.0,
+    "p90": 0.7680899999999999,
+    "n": 78
+   },
+   "control_project_40/non_motor_retained": {
+    "median": 0.0875,
+    "p10": 0.0,
+    "p90": 0.29045,
+    "n": 78
+   },
+   "subtract/condition": {
+    "median": 19.479383637092887,
+    "p10": 6.670118130049721,
+    "p90": 6131882.064825651,
+    "n": 78
+   }
+  },
+  "headshape_scaled/adhoc": {
+   "subtract/motor_retained": {
+    "median": 0.30965,
+    "p10": 0.29019999999999996,
+    "p90": 0.33027,
+    "n": 78
+   },
+   "subtract/non_motor_retained": {
+    "median": 0.8385499999999999,
+    "p10": 0.8081,
+    "p90": 0.85621,
+    "n": 78
+   },
+   "subtract_after_linear_undo/motor_retained": {
+    "median": 1.0,
+    "p10": 1.0,
+    "p90": 1.0,
+    "n": 78
+   },
+   "subtract_after_linear_undo/non_motor_retained": {
+    "median": 0.8385499999999999,
+    "p10": 0.8081,
+    "p90": 0.85621,
+    "n": 78
+   },
+   "no_motor_sensors/motor_retained": {
+    "median": 0.5327500000000001,
+    "p10": 0.39607,
+    "p90": 0.68708,
+    "n": 78
+   },
+   "no_motor_sensors/non_motor_retained": {
+    "median": 0.7719499999999999,
+    "p10": 0.69792,
+    "p90": 0.85721,
+    "n": 78
+   },
+   "project_10/motor_retained": {
+    "median": 0.09385,
+    "p10": 0.07615,
+    "p90": 0.11381000000000001,
+    "n": 78
+   },
+   "project_10/non_motor_retained": {
+    "median": 0.5126999999999999,
+    "p10": 0.45655,
+    "p90": 0.5507599999999999,
+    "n": 78
+   },
+   "project_20/motor_retained": {
+    "median": 0.0144,
+    "p10": 0.01027,
+    "p90": 0.020849999999999997,
+    "n": 78
+   },
+   "project_20/non_motor_retained": {
+    "median": 0.34240000000000004,
+    "p10": 0.26655,
+    "p90": 0.38271,
+    "n": 78
+   },
+   "project_40/motor_retained": {
+    "median": 0.0008,
+    "p10": 0.0005,
+    "p90": 0.0013299999999999996,
+    "n": 78
+   },
+   "project_40/non_motor_retained": {
+    "median": 0.17825,
+    "p10": 0.12167,
+    "p90": 0.21485,
+    "n": 78
+   },
+   "control_project_20/motor_retained": {
+    "median": 0.5652,
+    "p10": 0.49404000000000003,
+    "p90": 0.64663,
+    "n": 78
+   },
+   "control_project_20/non_motor_retained": {
+    "median": 0.2243,
+    "p10": 0.17824,
+    "p90": 0.27608,
+    "n": 78
+   },
+   "control_project_40/motor_retained": {
+    "median": 0.27365,
+    "p10": 0.21791,
+    "p90": 0.34463,
+    "n": 78
+   },
+   "control_project_40/non_motor_retained": {
+    "median": 0.09345,
+    "p10": 0.06819,
+    "p90": 0.12410999999999998,
+    "n": 78
+   },
+   "subtract/condition": {
+    "median": 8.033325935639155,
+    "p10": 7.634315328226368,
+    "p90": 8.445382735224744,
+    "n": 78
+   }
+  },
+  "fiducials_only/empirical_60s": {
+   "subtract/motor_retained": {
+    "median": 0.36285,
+    "p10": 0.26451,
+    "p90": 0.60787,
+    "n": 68
+   },
+   "subtract/non_motor_retained": {
+    "median": 0.89505,
+    "p10": 0.6347900000000001,
+    "p90": 0.9487,
+    "n": 68
+   },
+   "subtract_after_linear_undo/motor_retained": {
+    "median": 1.0,
+    "p10": 0.0,
+    "p90": 1.00318,
+    "n": 68
+   },
+   "subtract_after_linear_undo/non_motor_retained": {
+    "median": 0.89505,
+    "p10": 0.6347900000000001,
+    "p90": 0.9487,
+    "n": 68
+   },
+   "no_motor_sensors/motor_retained": {
+    "median": 0.3347,
+    "p10": 0.0,
+    "p90": 0.74306,
+    "n": 68
+   },
+   "no_motor_sensors/non_motor_retained": {
+    "median": 0.64745,
+    "p10": 0.0,
+    "p90": 0.911,
+    "n": 68
+   },
+   "project_10/motor_retained": {
+    "median": 0.03865,
+    "p10": 0.0,
+    "p90": 0.25120000000000003,
+    "n": 68
+   },
+   "project_10/non_motor_retained": {
+    "median": 0.3598,
+    "p10": 0.0,
+    "p90": 0.87486,
+    "n": 68
+   },
+   "project_20/motor_retained": {
+    "median": 0.00995,
+    "p10": 0.0,
+    "p90": 0.06591999999999999,
+    "n": 68
+   },
+   "project_20/non_motor_retained": {
+    "median": 0.3027,
+    "p10": 0.0,
+    "p90": 0.79066,
+    "n": 68
+   },
+   "project_40/motor_retained": {
+    "median": 0.00085,
+    "p10": 0.0,
+    "p90": 0.008550000000000002,
+    "n": 68
+   },
+   "project_40/non_motor_retained": {
+    "median": 0.22535,
+    "p10": 0.0,
+    "p90": 0.6185200000000002,
+    "n": 68
+   },
+   "control_project_20/motor_retained": {
+    "median": 0.30845,
+    "p10": 0.0,
+    "p90": 0.90988,
+    "n": 68
+   },
+   "control_project_20/non_motor_retained": {
+    "median": 0.14875,
+    "p10": 0.0,
+    "p90": 0.29943,
+    "n": 68
+   },
+   "control_project_40/motor_retained": {
+    "median": 0.16575,
+    "p10": 0.0,
+    "p90": 0.7505800000000001,
+    "n": 68
+   },
+   "control_project_40/non_motor_retained": {
+    "median": 0.06465,
+    "p10": 0.0,
+    "p90": 0.14808000000000002,
+    "n": 68
+   },
+   "subtract/condition": {
+    "median": 27.913001750499962,
+    "p10": 6.180886454139018,
+    "p90": 7145507.98864787,
+    "n": 68
+   }
+  },
+  "fiducials_only/adhoc": {
+   "subtract/motor_retained": {
+    "median": 0.31675,
+    "p10": 0.29362,
+    "p90": 0.33654,
+    "n": 68
+   },
+   "subtract/non_motor_retained": {
+    "median": 0.8746,
+    "p10": 0.8350500000000001,
+    "p90": 0.8877999999999999,
+    "n": 68
+   },
+   "subtract_after_linear_undo/motor_retained": {
+    "median": 1.0,
+    "p10": 1.0,
+    "p90": 1.0,
+    "n": 68
+   },
+   "subtract_after_linear_undo/non_motor_retained": {
+    "median": 0.8746,
+    "p10": 0.8350500000000001,
+    "p90": 0.8877999999999999,
+    "n": 68
+   },
+   "no_motor_sensors/motor_retained": {
+    "median": 0.6403000000000001,
+    "p10": 0.47511000000000003,
+    "p90": 0.78219,
+    "n": 68
+   },
+   "no_motor_sensors/non_motor_retained": {
+    "median": 0.85365,
+    "p10": 0.74444,
+    "p90": 0.9246599999999999,
+    "n": 68
+   },
+   "project_10/motor_retained": {
+    "median": 0.0912,
+    "p10": 0.07651000000000001,
+    "p90": 0.10602000000000002,
+    "n": 68
+   },
+   "project_10/non_motor_retained": {
+    "median": 0.5864,
+    "p10": 0.49944,
+    "p90": 0.6301100000000001,
+    "n": 68
+   },
+   "project_20/motor_retained": {
+    "median": 0.014450000000000001,
+    "p10": 0.0107,
+    "p90": 0.01862,
+    "n": 68
+   },
+   "project_20/non_motor_retained": {
+    "median": 0.4313,
+    "p10": 0.32879,
+    "p90": 0.49029,
+    "n": 68
+   },
+   "project_40/motor_retained": {
+    "median": 0.0008,
+    "p10": 0.0005,
+    "p90": 0.0012,
+    "n": 68
+   },
+   "project_40/non_motor_retained": {
+    "median": 0.2521,
+    "p10": 0.17273,
+    "p90": 0.30562,
+    "n": 68
+   },
+   "control_project_20/motor_retained": {
+    "median": 0.58415,
+    "p10": 0.53037,
+    "p90": 0.65508,
+    "n": 68
+   },
+   "control_project_20/non_motor_retained": {
+    "median": 0.18835000000000002,
+    "p10": 0.15032,
+    "p90": 0.24627000000000004,
+    "n": 68
+   },
+   "control_project_40/motor_retained": {
+    "median": 0.32184999999999997,
+    "p10": 0.27068000000000003,
+    "p90": 0.41221,
+    "n": 68
+   },
+   "control_project_40/non_motor_retained": {
+    "median": 0.07375,
+    "p10": 0.0623,
+    "p90": 0.10395000000000001,
+    "n": 68
+   },
+   "subtract/condition": {
+    "median": 8.386338343468307,
+    "p10": 7.907082023132248,
+    "p90": 9.407479727491642,
+    "n": 68
+   }
+  }
+ }
+}

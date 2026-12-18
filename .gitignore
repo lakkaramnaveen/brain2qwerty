@@ -26,3 +26,9 @@ results/
 .DS_Store
 core.*
 lightning_logs/
+
+# Paper result summaries (small: metrics, gzipped predictions, curves)
+!paper/results/
+
+SpanishBCBL/
+derivatives/

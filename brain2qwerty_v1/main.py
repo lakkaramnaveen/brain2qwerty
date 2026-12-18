@@ -22,6 +22,7 @@ from neuraltrain.optimizers import LightningOptimizer
 from neuraltrain.utils import WandbLoggerConfig
 
 from . import transforms as _transforms  # noqa: F401  (registers EventsTransforms)
+from . import motor_projection as _motor_projection  # noqa: F401  (registers ProjectedMegExtractor)
 from .callbacks import LogSentencePredictions
 from .metrics import CER
 from .pl_module import BrainModule
@@ -48,6 +49,9 @@ class Data(pydantic.BaseModel):
     feature: ns.extractors.BaseExtractor
 
     num_classes: int = 29
+    # Sensor-region preset (see sensor_regions.py) applied at batch time on the
+    # all-sensor cache, so every region shares one feature cache.
+    sensor_region: str | None = None
     start: float = -0.2
     duration: float = 0.5
     batch_size: int = 128
@@ -73,6 +77,7 @@ class Data(pydantic.BaseModel):
         channel_positions = ChannelPositions2D(neuro=self.neuro)
         channel_positions.prepare(events)
 
+        collate_wrap = self._region_collate_wrapper()
         extractors = {
             "neuro": self.neuro,
             "feature": self.feature,
@@ -99,7 +104,7 @@ class Data(pydantic.BaseModel):
             )
             loaders[split] = DataLoader(
                 dataset,
-                collate_fn=dataset.collate_fn,
+                collate_fn=collate_wrap(dataset.collate_fn),
                 batch_size=batch_size,
                 sampler=SentenceGroupedDistributedSampler(dataset.segments),
                 num_workers=self.num_workers,
@@ -107,6 +112,50 @@ class Data(pydantic.BaseModel):
                 persistent_workers=self.persistent_workers,
             )
         return loaders
+
+    def _region_collate_wrapper(self):
+        if self.sensor_region is None:
+            return lambda fn: fn
+        from .sensor_regions import region_channels
+
+        channels = self.neuro._channels
+        idx = sorted(
+            channels[n] for n in region_channels(self.sensor_region) if n in channels
+        )
+        if not idx:
+            raise RuntimeError(f"No channels of region {self.sensor_region!r} in data")
+        print(
+            f"[brain2qwerty_v1] sensor region {self.sensor_region!r}: {len(idx)} channels"
+        )
+        return lambda fn: _ChannelSubsetCollate(fn, torch.tensor(idx))
+
+
+class _ChannelSubsetCollate:
+    """Collate then keep only a subset of channels (neuro + positions)."""
+
+    def __init__(self, collate_fn, idx: torch.Tensor) -> None:
+        self.collate_fn, self.idx = collate_fn, idx
+
+    def __call__(self, items):
+        batch = self.collate_fn(items)
+        for key in ("neuro", "channel_positions"):
+            batch.data[key] = batch.data[key].index_select(1, self.idx)
+        return batch
+
+
+class _ReleaseMPSCache(pl.Callback):
+    """Return cached MPS blocks to the system around evaluation passes.
+
+    Large evaluation batches (2048 keystrokes) on top of the training cache can
+    exceed the MPS memory cap; emptying the cache does not change any result.
+    """
+
+    @staticmethod
+    def _release(*_) -> None:
+        torch.mps.empty_cache()
+
+    on_validation_epoch_start = on_validation_epoch_end = _release
+    on_test_epoch_start = on_test_epoch_end = _release
 
 
 class Experiment(pydantic.BaseModel):
@@ -125,12 +174,19 @@ class Experiment(pydantic.BaseModel):
     patience: int = 80
     grad_max_norm: float | None = None
     save_checkpoints: bool = True
+    save_last: bool = True
+    # Weights used for the final test: None = last epoch (upstream behaviour),
+    # "best" = the checkpoint with the lowest validation CER.
+    test_ckpt: str | None = None
     devices: int = 8
     output_dir: str = "."
     log_every_n_steps: int = 5
 
     eval_only: bool = False
     ckpt_path: str | None = None
+    # Full Lightning checkpoint (weights + optimizer + scheduler + loop state) to
+    # continue an interrupted fit from, e.g. after a power loss.
+    resume_ckpt: str | None = None
     wandb_config: WandbLoggerConfig | None = None
 
     _module: BrainModule | None = None
@@ -139,6 +195,8 @@ class Experiment(pydantic.BaseModel):
     def _accelerator(self) -> tuple[str, int]:
         if torch.cuda.is_available():
             return "gpu", max(1, min(self.devices, torch.cuda.device_count()))
+        if torch.backends.mps.is_available():  # Apple Silicon GPU (single device)
+            return "mps", 1
         return "cpu", 1
 
     def _build_modules(
@@ -159,6 +217,7 @@ class Experiment(pydantic.BaseModel):
             devices = 1
         callbacks = [
             LogSentencePredictions(save_dir=self.output_dir),
+            *([_ReleaseMPSCache()] if torch.backends.mps.is_available() else []),
             EarlyStopping(monitor="val_CER", mode="min", patience=self.patience),
         ]
         if self.save_checkpoints:
@@ -168,7 +227,7 @@ class Experiment(pydantic.BaseModel):
                     filename="best",
                     monitor="val_CER",
                     mode="min",
-                    save_last=True,
+                    save_last=self.save_last,
                     save_top_k=1,
                 )
             )
@@ -184,6 +243,7 @@ class Experiment(pydantic.BaseModel):
             gradient_clip_val=self.grad_max_norm,
             log_every_n_steps=self.log_every_n_steps,
             use_distributed_sampler=False,
+            enable_checkpointing=self.save_checkpoints,
             callbacks=callbacks,
             logger=loggers,
             default_root_dir=self.output_dir,
@@ -226,9 +286,13 @@ class Experiment(pydantic.BaseModel):
         )
         materialize_lazy_params(self._module, loaders["train"])
         self._trainer = self._trainer_setup()
-        self._trainer.fit(self._module, loaders["train"], loaders["val"])
+        self._trainer.fit(
+            self._module, loaders["train"], loaders["val"], ckpt_path=self.resume_ckpt
+        )
         if "test" in loaders:
-            self._trainer.test(self._module, dataloaders=loaders["test"])
+            self._trainer.test(
+                self._module, dataloaders=loaders["test"], ckpt_path=self.test_ckpt
+            )
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -242,7 +306,7 @@ def main(argv: list[str] | None = None) -> None:
     import studies  # noqa: F401  (registers the SpanishBCBL study)
 
     from .cli import add_wandb_args, wandb_config
-    from .config.xp_config import debug_config, experiment_config
+    from .config.xp_config import apply_local_overrides, debug_config, experiment_config
 
     parser = argparse.ArgumentParser(prog="brain2qwerty_v1")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -258,13 +322,14 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     if args.command == "cache":
-        cfg = debug_config() if args.debug else experiment_config()
+        cfg = apply_local_overrides(debug_config() if args.debug else experiment_config())
         print("[brain2qwerty_v1] pre-warming the feature cache...")
         Experiment(**cfg).data.build()
         print("[brain2qwerty_v1] cache warmed.")
         return
 
     cfg = debug_config() if args.command == "debug" else experiment_config()
+    cfg = apply_local_overrides(cfg)
     if args.command == "eval":
         cfg["eval_only"] = True
         cfg["ckpt_path"] = args.ckpt
@@ -279,3 +344,12 @@ def main(argv: list[str] | None = None) -> None:
 
 if __name__ == "__main__":
     main()
+    # On macOS, persistent DataLoader workers can keep the interpreter alive after
+    # training/testing finished (observed: idle for hours). Results are on disk by
+    # now, so exit explicitly.
+    import os
+    import sys
+
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)

@@ -1,0 +1,92 @@
+{
+ "n_sentences": 521,
+ "top1_acc": 0.4479323120056073,
+ "top5_acc": 0.8263242214879343,
+ "hand_error_rate": 0.1228361978685394,
+ "within_hand_acc": 0.49905189971205843,
+ "neighbour_error_frac": 0.37942368795880355,
+ "neighbour_error_chance": 0.19384615384615383,
+ "n_keystrokes": 19974,
+ "cer_prior_constant": [
+  0.8711878569238064,
+  0.8696232570239208,
+  0.8728478611290833
+ ],
+ "cer_shuffled_sentence": [
+  0.7154029512328232,
+  0.6995128923724295,
+  0.7310563222704001
+ ],
+ "cer_greedy": [
+  0.5418369275866013,
+  0.5330266639190678,
+  0.5501682553721678
+ ],
+ "lm_corpus_chars": 30005399,
+ "lm_corpus_lines_dropped_leakage": 0,
+ "cer_by_weight": {
+  "0.0": 0.5418369275866013,
+  "0.25": 0.5072636269202532,
+  "0.5": 0.5022630374762217,
+  "0.75": 0.5040664860529515,
+  "1.0": 0.5094021071994067,
+  "1.5": 0.5143951654747887,
+  "2.0": 0.5300583443224949
+ },
+ "lm_weight_chosen": [
+  0.75,
+  0.5
+ ],
+ "cer_lm_crossfit": [
+  0.5042004684173479,
+  0.4934213345448575,
+  0.5148679867044219
+ ],
+ "cer_lm_only_control": [
+  0.8302262639483357,
+  0.8262450338729844,
+  0.834220748160589
+ ],
+ "examples": [
+  {
+   "typed": "stigacion recoge los conocimientoa",
+   "greedy": "sricasion decla  las colpcianelaaa",
+   "lm": "erica con de las las calocian la a"
+  },
+  {
+   "typed": "worias reducen los numeros",
+   "greedy": "elcisaorecaaal la lllpaeaa",
+   "lm": "el isla aca al la al para "
+  },
+  {
+   "typed": "les contienen la opcion",
+   "greedy": "lad cooeas ae la aisila",
+   "lm": "las cineas de la insula"
+  },
+  {
+   "typed": "dido merece las atenciones",
+   "greedy": "ea  anernde las elcicila  ",
+   "lm": "los antende las espiciada "
+  },
+  {
+   "typed": "la fuerza atrae el electron primero",
+   "greedy": "la clfecciaadeee laclesaciadiciasen",
+   "lm": "la cofacciard en las esa las clases"
+  },
+  {
+   "typed": "los niaos mayores acaba la escuela",
+   "greedy": "los hslocfo paraaa al  dlaadacicia",
+   "lm": "los usada o parada al dela decicla"
+  },
+  {
+   "typed": "las estadisticas robsutas siguen la distribucion",
+   "greedy": "las enticiadi aapeola dasioicicl la diareiciaila",
+   "lm": "las anticiado de ella decimiendo la diarricia la"
+  },
+  {
+   "typed": "la investigacion real recoge los conocimientos",
+   "greedy": "la mndareided  pade laaeciaa las celiciliereo ",
+   "lm": "la indarriada la de la edica las celia lidero "
+  }
+ ]
+}

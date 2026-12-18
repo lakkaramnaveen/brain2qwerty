@@ -1,0 +1,92 @@
+{
+ "n_sentences": 521,
+ "top1_acc": 0.4763692800640833,
+ "top5_acc": 0.8321317713026936,
+ "hand_error_rate": 0.16420209488601356,
+ "within_hand_acc": 0.5652045705860671,
+ "neighbour_error_frac": 0.3396006072638094,
+ "neighbour_error_chance": 0.19384615384615383,
+ "n_keystrokes": 19974,
+ "cer_prior_constant": [
+  0.8711878569238064,
+  0.8696232570239208,
+  0.8728478611290833
+ ],
+ "cer_shuffled_sentence": [
+  0.7154029512328232,
+  0.6995128923724295,
+  0.7310563222704001
+ ],
+ "cer_greedy": [
+  0.5069141848047236,
+  0.4968700313109958,
+  0.5167215778974371
+ ],
+ "lm_corpus_chars": 30005399,
+ "lm_corpus_lines_dropped_leakage": 0,
+ "cer_by_weight": {
+  "0.0": 0.5069141848047236,
+  "0.25": 0.4710974833628276,
+  "0.5": 0.4600809881000632,
+  "0.75": 0.46260802513529015,
+  "1.0": 0.4661269899168159,
+  "1.5": 0.4688483249830285,
+  "2.0": 0.4760487564296875
+ },
+ "lm_weight_chosen": [
+  0.5,
+  0.5
+ ],
+ "cer_lm_crossfit": [
+  0.4600809881000632,
+  0.44853146601608485,
+  0.4717998389963731
+ ],
+ "cer_lm_only_control": [
+  0.8302262639483357,
+  0.8262450338729844,
+  0.834220748160589
+ ],
+ "examples": [
+  {
+   "typed": "stigacion recoge los conocimientoa",
+   "greedy": "la djela  eecimtecasiiila  mmciees",
+   "lm": "la de los de matadas a las maderas"
+  },
+  {
+   "typed": "worias reducen los numeros",
+   "greedy": "dre aa ficicen s cop taala",
+   "lm": "dre la cicicolas copeta la"
+  },
+  {
+   "typed": "les contienen la opcion",
+   "greedy": "las eileas ccaoa v am e",
+   "lm": "las cintas acanas sem l"
+  },
+  {
+   "typed": "dido merece las atenciones",
+   "greedy": "e dos arece las ateacionns",
+   "lm": "e dos trece las veraciones"
+  },
+  {
+   "typed": "la fuerza atrae el electron primero",
+   "greedy": "la rieecaaaad  lel blecrroo lrlnaes",
+   "lm": "la aieecasada a el blecer o arlanes"
+  },
+  {
+   "typed": "los niaos mayores acaba la escuela",
+   "greedy": "las conicicionesa le  eeeacaicivos",
+   "lm": "las colocaciones las lesea cicicos"
+  },
+  {
+   "typed": "las estadisticas robsutas siguen la distribucion",
+   "greedy": "los eotrronsiuae  l seeas mocien oa cabreaviionn",
+   "lm": "los esta opticae el desas mod en la libre visonn"
+  },
+  {
+   "typed": "la investigacion real recoge los conocimientos",
+   "greedy": "la juderrode aaeerelloresicicvos de laleueteos",
+   "lm": "la lucerrada de era a reciciclos de la cuentos"
+  }
+ ]
+}
