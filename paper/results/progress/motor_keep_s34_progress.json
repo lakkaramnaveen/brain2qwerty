@@ -445,7 +445,7 @@
  },
  {
   "run": "rkeep_10_s34",
-  "epochs_done": 9,
+  "epochs_done": 10,
   "curve": [
    {
     "epoch": 0,
@@ -500,8 +500,14 @@
     "step": 5408,
     "val_CER": 0.7736,
     "val_loss": 2.6257
+   },
+   {
+    "epoch": 9,
+    "step": 6009,
+    "val_CER": 0.7718,
+    "val_loss": 2.6524
    }
   ],
-  "best_val_CER": 0.7736
+  "best_val_CER": 0.7718
  }
 ]
