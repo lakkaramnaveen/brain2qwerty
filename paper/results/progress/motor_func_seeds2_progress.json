@@ -445,7 +445,7 @@
  },
  {
   "run": "prepress_mfunc_10_s34",
-  "epochs_done": 12,
+  "epochs_done": 13,
   "curve": [
    {
     "epoch": 0,
@@ -518,9 +518,15 @@
     "step": 7211,
     "val_CER": 0.7361,
     "val_loss": 2.6526
+   },
+   {
+    "epoch": 12,
+    "step": 7812,
+    "val_CER": 0.7333,
+    "val_loss": 2.6614
    }
   ],
-  "best_val_CER": 0.7361
+  "best_val_CER": 0.7333
  },
  {
   "run": "rand_10_s34",
