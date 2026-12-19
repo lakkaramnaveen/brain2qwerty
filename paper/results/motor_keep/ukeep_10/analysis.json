@@ -1,0 +1,92 @@
+{
+ "n_sentences": 521,
+ "top1_acc": 0.47271452888755383,
+ "top5_acc": 0.8335836587563833,
+ "hand_error_rate": 0.1371117435960896,
+ "within_hand_acc": 0.5484009751900186,
+ "neighbour_error_frac": 0.35142118863049093,
+ "neighbour_error_chance": 0.19384615384615383,
+ "n_keystrokes": 19974,
+ "cer_prior_constant": [
+  0.8711878569238064,
+  0.8696232570239208,
+  0.8728478611290833
+ ],
+ "cer_shuffled_sentence": [
+  0.7154029512328232,
+  0.6995128923724295,
+  0.7310563222704001
+ ],
+ "cer_greedy": [
+  0.512372045670208,
+  0.5018849857975491,
+  0.5224749498452764
+ ],
+ "lm_corpus_chars": 30005399,
+ "lm_corpus_lines_dropped_leakage": 0,
+ "cer_by_weight": {
+  "0.0": 0.512372045670208,
+  "0.25": 0.48334564814928965,
+  "0.5": 0.47301615741773506,
+  "0.75": 0.4708929080119304,
+  "1.0": 0.4689974989313689,
+  "1.5": 0.47560793836345633,
+  "2.0": 0.485098005247208
+ },
+ "lm_weight_chosen": [
+  1.0,
+  0.75
+ ],
+ "cer_lm_crossfit": [
+  0.4714649661499051,
+  0.45926748024180725,
+  0.48387776583873865
+ ],
+ "cer_lm_only_control": [
+  0.8302262639483357,
+  0.8262450338729844,
+  0.834220748160589
+ ],
+ "examples": [
+  {
+   "typed": "stigacion recoge los conocimientoa",
+   "greedy": "aticas o  r enea los calicasmen as",
+   "lm": "eticas diferente los calidad en la"
+  },
+  {
+   "typed": "worias reducen los numeros",
+   "greedy": "el pr orr ucaieelaoconeaas",
+   "lm": "el preferente a la contada"
+  },
+  {
+   "typed": "les contienen la opcion",
+   "greedy": "laseaantas eu la  nfraa",
+   "lm": "las cantas es la enfria"
+  },
+  {
+   "typed": "dido merece las atenciones",
+   "greedy": "eacientrrve das ctenciones",
+   "lm": "eldiante se les atenciones"
+  },
+  {
+   "typed": "la fuerza atrae el electron primero",
+   "greedy": "la cnfesadatreeiel  ia relafociaaao",
+   "lm": "la conesas tres el dia del formacio"
+  },
+  {
+   "typed": "los niaos mayores acaba la escuela",
+   "greedy": "los cslos ofmntas ea  aala cacaaas",
+   "lm": "los calle o motas esa a la decadas"
+  },
+  {
+   "typed": "las estadisticas robsutas siguen la distribucion",
+   "greedy": "las entooicaecaeatons raemenei nen a ieteacisooa",
+   "lm": "las estos de canarios respondian las setenticion"
+  },
+  {
+   "typed": "la investigacion real recoge los conocimientos",
+   "greedy": "la innesricac onrs ea dadicacion e pp  pnreros",
+   "lm": "la intestigaciones la radicacion ellos puertos"
+  }
+ ]
+}

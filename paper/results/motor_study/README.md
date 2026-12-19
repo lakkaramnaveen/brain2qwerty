@@ -50,7 +50,8 @@ Chance is the CER of predictions shuffled across sentences (0.715).
 | Keep only 10 random directions | 0.766 | 0.766 |
 | Keep only 5 motor patterns | 0.460 | 0.454 |
 | Keep only 3 motor patterns | 0.494 | 0.490 |
-| Keep only 10 motor patterns, code from another day | 0.524 | |
+| Keep only 10 motor patterns, code from another day | 0.524 | 0.518 |
+| Keep only 10 motor patterns, code from another day, scale-corrected | 0.512 | (running) |
 
 1. **Necessary.** Removing 10 motor patterns (3% of about 293 dimensions) costs
    +0.26 to +0.28 CER. Removing 10 random directions costs +0.04 to +0.07. With 20
@@ -104,9 +105,9 @@ Chance is the CER of predictions shuffled across sentences (0.715).
    - **The deep decoder agrees.** It was trained on only the 10 motor patterns, each
      recording using the code learned on another day (`xkeep_10`; 77 of 81
      recordings, the other 4 use another block of the same day). It reaches
-     0.524 [0.513-0.535] against 0.450 with each recording's own code. That is 65%
-     instead of 90% of the baseline's gain over chance, matching the linear 69%.
-     One seed.
+     0.524 [0.513-0.535] (seed 34: 0.518 [0.506-0.529]) against 0.450 with each
+     recording's own code. That is 65-66% instead of 90% of the baseline's gain
+     over chance, matching the linear 69%.
    - A practical motor-based decoder needs per-session adaptation. Section 9
      shows head-position correction does not provide it; a channel-scale
      correction partly does.
@@ -126,7 +127,10 @@ Chance is the CER of predictions shuffled across sentences (0.715).
      channel by its own interquartile range per recording. Converting the new day's
      data into the code's units before applying it raises cross-day held-out key
      accuracy from 0.286 to 0.304, and same-day from 0.346 to 0.365. This needs
-     only unlabelled data from the new day.
+     only unlabelled data from the new day. In the deep decoder (`ukeep_10`) it
+     lowers cross-day CER from 0.524 to 0.512 [0.502-0.522] (with LM 0.484 to 0.471;
+     68% instead of 65% of the gain over chance). The direction matches the linear
+     check, but the confidence intervals overlap; a second seed is running.
    - *Recalibrating with new labelled keystrokes is slow*
      ([`calib_budget_check.json`](../localization/calib_budget_check.json),
      `source_localization/calib_budget_check.py`, 81 recordings):
