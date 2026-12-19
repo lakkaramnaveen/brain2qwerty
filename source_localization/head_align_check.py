@@ -25,6 +25,8 @@ Shrinkage-LDA key accuracy within B (train -> val+test) for:
 - ``as_is``     A's operator unchanged (as in transfer_check / xkeep)
 - ``units``     A's filters with the unit (IQR) change only, no head correction
 - ``headcorr``  A's filters after the head-position mapping
+- ``recenter``  A's whitened motor directions U_A with B's own whitener W_B
+                (re-centring; uses B's covariance, not its key labels)
 - ``random``    10 random whitened directions of B
 
 for pairs A, B of the same participant on different days (and other blocks).
@@ -195,7 +197,10 @@ def main() -> None:
                 F_units = FA @ (np.eye(len(good)) * unit) * good[None, :]
                 F_corr = FA @ (M_BA * unit) * good[None, :]
                 for kind, P in (("as_is", A["Winv"] @ A["U"] @ A["U"].T @ A["W"]),
-                                ("units", orth(F_units)), ("headcorr", orth(F_corr))):
+                                ("units", orth(F_units)), ("headcorr", orth(F_corr)),
+                                # Riemannian-style re-centring: A's whitened motor directions,
+                                # B's own whitener (B's covariance only, no key labels)
+                                ("recenter", orth(A["U"].T @ B["W"]))):
                     rows.append(dict(base_row, A=a, kind=f"{rel}:{kind}", shift_mm=shift, acc=acc(B, P)))
         print(subj, f"{len(keys)} recordings, {time.time() - t0:.0f}s", flush=True)
         args.out.write_text(json.dumps(rows, indent=1))
