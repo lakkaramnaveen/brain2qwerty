@@ -80,10 +80,10 @@ def main() -> None:
             ax.spines[s].set_visible(False)
         ax.tick_params(axis="y", length=0)
         ax.tick_params(colors=TEXT2)
-    axes[0].text(chance, len(PANELS[next(iter(PANELS))]) - 0.45, " chance (shuffled sentences)",
-                 color=TEXT2, fontsize=8, va="bottom")
-    axes[-1].set_xlabel("Test character error rate, greedy (lower is better); "
-                        "dots = training seeds 33/34, bars = 95% bootstrap CI", color=TEXT2, fontsize=9)
+    axes[0].text(chance, len(PANELS[next(iter(PANELS))]) - 0.45, "chance ",
+                 color=TEXT2, fontsize=8, va="bottom", ha="right")
+    axes[-1].set_xlabel("Test character error rate, greedy (lower is better)\n"
+                        "dashed line = chance (shuffled sentences)\ndots = training seeds 33/34, bars = 95% bootstrap CI", color=TEXT2, fontsize=9)
     fig.tight_layout()
     fig.savefig(OUT / "motor_study.png", dpi=200)
     (OUT / "table.md").write_text(
