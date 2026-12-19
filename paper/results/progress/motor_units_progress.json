@@ -1185,7 +1185,7 @@
  },
  {
   "run": "ukeep_10",
-  "epochs_done": 13,
+  "epochs_done": 14,
   "curve": [
    {
     "epoch": 0,
@@ -1264,9 +1264,15 @@
     "step": 7812,
     "val_CER": 0.5322,
     "val_loss": 2.1587
+   },
+   {
+    "epoch": 13,
+    "step": 8413,
+    "val_CER": 0.5321,
+    "val_loss": 2.1678
    }
   ],
-  "best_val_CER": 0.5322
+  "best_val_CER": 0.5321
  },
  {
   "run": "xkeep_10",
