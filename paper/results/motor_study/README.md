@@ -131,6 +131,14 @@ Chance is the CER of predictions shuffled across sentences (0.715).
      lowers cross-day CER from 0.524 to 0.512 [0.502-0.522] (with LM 0.484 to 0.471;
      68% instead of 65% of the gain over chance). The direction matches the linear
      check, but the confidence intervals overlap; a second seed is running.
+   - *Re-centring makes it worse.* Whitening the new day with its own covariance and
+     then applying the other day's whitened motor directions (Riemannian-style
+     re-centring, common in EEG transfer learning;
+     [`recenter_check.json`](../localization/recenter_check.json)) drops cross-day
+     accuracy to 0.229 (as-is 0.286, scale-corrected 0.304). It is worse than as-is
+     in 99% of cross-day pairs and 74% of same-day pairs. The motor directions are
+     tied to each day's channel space, not to its covariance geometry: a
+     per-channel rescaling is the right correction and a full re-whitening is not.
    - *Recalibrating with new labelled keystrokes is slow*
      ([`calib_budget_check.json`](../localization/calib_budget_check.json),
      `source_localization/calib_budget_check.py`, 81 recordings):
